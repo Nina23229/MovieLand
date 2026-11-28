@@ -1,0 +1,14 @@
+<dialog th:fragment="menu" id="catalog-menu" class="catalog-menu" aria-label="Kategorije kataloga">
+    <form method="dialog" class="catalog-menu-close">
+        <button class="button" aria-label="Zatvori meni">×</button>
+    </form>
+    <nav aria-label="Kategorije">
+        <a href="/?kategorija=filmovi#katalog"><span class="catalog-icon catalog-icon--film" aria-hidden="true"></span>Filmovi</a>
+        <a href="/?kategorija=serije#katalog"><span class="catalog-icon catalog-icon--tv" aria-hidden="true"></span>Serije</a>
+        <a href="/?kategorija=najbolje-ocenjeno#katalog"><span class="catalog-icon catalog-icon--star" aria-hidden="true"></span>Najbolje ocenjeno</a>
+        <details>
+            <summary><span class="catalog-icon catalog-icon--genres" aria-hidden="true"></span>Žanrovi</summary>
+            <div class="genre-options"></div>
+        </details>
+    </nav>
+</dialog>

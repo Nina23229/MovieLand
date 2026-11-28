@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${registration ? 'Registracija | MovieLand' : 'Prijava | MovieLand'}">MovieLand</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/header :: header}"></header>
+
+    <main class="account-page">
+        <div class="account-panel">
+            <h1 th:text="${registration ? 'Registracija' : 'Prijava'}">Prijava</h1>
+            <p id="account-status" class="account-notice"
+               th:text="${registration ? 'Kreiranje naloga još nije dostupno.' : 'Prijava još nije dostupna.'}"></p>
+
+            <form class="account-form" method="post"
+                  th:action="${registration} ? @{/registracija} : @{/login}"
+                  aria-describedby="account-status">
+                <label for="account-email">
+                    Imejl adresa
+                    <input id="account-email" name="email" type="email"
+                           th:autocomplete="${registration ? 'email' : 'username'}" required>
+                </label>
+                <label for="account-password">
+                    Lozinka
+                    <input id="account-password" name="password" type="password"
+                           th:autocomplete="${registration ? 'new-password' : 'current-password'}" required>
+                </label>
+                <label th:if="${registration}" for="account-confirm">
+                    Potvrdi lozinku
+                    <input id="account-confirm" name="confirmPassword"
+                           type="password" autocomplete="new-password" required>
+                </label>
+                <button class="button" type="submit" disabled
+                        th:text="${registration ? 'Kreiraj nalog' : 'Prijavi se'}">Prijavi se</button>
+            </form>
+
+            <p class="account-switch" th:if="${registration}">
+                Već imaš nalog? <a th:href="@{/login}">Prijavi se</a>
+            </p>
+            <p class="account-switch" th:unless="${registration}">
+                Nemaš nalog? <a th:href="@{/registracija}">Registruj se</a>
+            </p>
+        </div>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

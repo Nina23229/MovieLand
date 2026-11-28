@@ -1,0 +1,10 @@
+<nav class="header-search" th:fragment="navbar" aria-label="Pretraga kataloga">
+    <form class="search" role="search" action="/pretraga" method="get">
+        <label class="sr-only" for="search">Naziv filma ili serije</label>
+        <input id="search" name="title" type="search"
+               placeholder="Pretraži filmove i serije…" required>
+        <button class="search-submit" type="submit" aria-label="Pretraži">
+            <span class="search-icon" aria-hidden="true"></span>
+        </button>
+    </form>
+</nav>

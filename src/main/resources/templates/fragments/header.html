@@ -1,0 +1,29 @@
+<header th:fragment="header" class="header">
+    <button class="button catalog-menu-button" type="button" aria-label="Otvori meni" aria-controls="catalog-menu">
+        <span class="hamburger" aria-hidden="true"></span>
+    </button>
+	<a class="logo" href="/">
+	    <img src="/images/movieland-logo.png" alt="MovieLand">
+	</a>
+
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+    <a class="button watchlist-link" href="/omiljeni">
+        <span class="watchlist-icon" aria-hidden="true"></span>
+        Watchlist
+    </a>
+
+    <div class="account-menu">
+        <details>
+            <summary class="button account-link" aria-label="Korisnički nalog" aria-controls="account-options">
+                <span class="account-icon" aria-hidden="true"></span>
+            </summary>
+        </details>
+        <div id="account-options" class="account-options">
+            <a href="/login">Prijava</a>
+            <a href="/registracija">Registracija</a>
+        </div>
+    </div>
+    <th:block th:replace="~{fragments/catalog-menu :: menu}"></th:block>
+    <script src="/js/catalog-menu.js" defer></script>
+</header>
