@@ -1,0 +1,71 @@
+<main th:fragment="home">
+    <section class="hero">
+        <p class="subtitle">Tvoj svet filmova i serija</p>
+        <h1>Pronađi svoju sledeću<br>omiljenu priču.</h1>
+        <p>Pretraži naslove, pročitaj recenzije i podeli svoje utiske.</p>
+
+        <form class="search" action="/pretraga" method="get">
+            <label class="sr-only" for="search">Naziv filma ili serije</label>
+            <input id="search" name="title" type="search"
+                   placeholder="Pretraži filmove i serije…" required>
+            <button class="button" type="submit">Pretraži</button>
+        </form>
+    </section>
+
+    <section class="catalog">
+        <div class="section-heading">
+            <h2>Izdvajamo iz kataloga</h2>
+            <span>Filmovi i serije za tvoju listu</span>
+        </div>
+
+        <div class="cards">
+            <article class="card">
+                <div class="poster poster-one">
+                    <span class="badge">Film</span>
+                    <span class="poster-title">INTERSTELLAR</span>
+                </div>
+                <div class="card-content">
+                    <h3>Interstellar</h3>
+                    <p>2014 · Naučna fantastika</p>
+                    <a href="/filmovi/1">Pogledaj detalje →</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="poster poster-two">
+                    <span class="badge">Film</span>
+                    <span class="poster-title">INCEPTION</span>
+                </div>
+                <div class="card-content">
+                    <h3>Inception</h3>
+                    <p>2010 · Triler</p>
+                    <a href="/filmovi/2">Pogledaj detalje →</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="poster poster-three">
+                    <span class="badge">Serija</span>
+                    <span class="poster-title">BREAKING<br>BAD</span>
+                </div>
+                <div class="card-content">
+                    <h3>Breaking Bad</h3>
+                    <p>2008 · Drama</p>
+                    <a href="/serije/3">Pogledaj detalje →</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="poster poster-four">
+                    <span class="badge">Serija</span>
+                    <span class="poster-title">DARK</span>
+                </div>
+                <div class="card-content">
+                    <h3>Dark</h3>
+                    <p>2017 · Misterija</p>
+                    <a href="/serije/4">Pogledaj detalje →</a>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>

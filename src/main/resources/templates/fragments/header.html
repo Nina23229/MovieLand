@@ -1,0 +1,9 @@
+<header th:fragment="header" class="header">
+	<a class="logo" href="/">
+	    <img src="/images/movieland-logo.png" alt="MovieLand">
+	</a>
+
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+    <a class="button" href="/login">Prijava</a>
+</header>
