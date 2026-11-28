@@ -1,7 +1,0 @@
-/target/
-/bin/
-/.metadata/
-/.settings/
-*.class
-.env
-/src/main/resources/application-local.properties
