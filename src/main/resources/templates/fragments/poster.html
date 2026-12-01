@@ -1,0 +1,5 @@
+<!-- Ako naslov još nema posterUrl, njegovo mesto zauzima naslovnica sa imenom. -->
+<div th:fragment="poster(c)" class="film-poster">
+    <span aria-hidden="true" th:text="${c.title}"></span>
+    <img th:if="${c['posterUrl']}" th:src="${c['posterUrl']}" th:alt="|Poster: ${c.title}|" onerror="this.hidden=true">
+</div>

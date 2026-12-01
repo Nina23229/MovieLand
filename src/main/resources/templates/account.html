@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="sr" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title th:text="${registration ? 'Registracija | MovieLand' : 'Prijava | MovieLand'}">MovieLand</title>
+    <title th:text="${registration ? 'Sign Up | MovieLand' : 'Log In | MovieLand'}">MovieLand</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
@@ -11,37 +11,37 @@
 
     <main class="account-page">
         <div class="account-panel">
-            <h1 th:text="${registration ? 'Registracija' : 'Prijava'}">Prijava</h1>
+            <h1 th:text="${registration ? 'Sign Up' : 'Log In'}">Log In</h1>
             <p id="account-status" class="account-notice"
-               th:text="${registration ? 'Kreiranje naloga još nije dostupno.' : 'Prijava još nije dostupna.'}"></p>
+               th:text="${registration ? 'Sign-up is currently unavailable.' : 'Log-in is currently unavailable.'}"></p>
 
             <form class="account-form" method="post"
                   th:action="${registration} ? @{/registracija} : @{/login}"
                   aria-describedby="account-status">
                 <label for="account-email">
-                    Imejl adresa
+                    Email address
                     <input id="account-email" name="email" type="email"
                            th:autocomplete="${registration ? 'email' : 'username'}" required>
                 </label>
                 <label for="account-password">
-                    Lozinka
+                    Password
                     <input id="account-password" name="password" type="password"
                            th:autocomplete="${registration ? 'new-password' : 'current-password'}" required>
                 </label>
                 <label th:if="${registration}" for="account-confirm">
-                    Potvrdi lozinku
+                    Confirm password
                     <input id="account-confirm" name="confirmPassword"
                            type="password" autocomplete="new-password" required>
                 </label>
                 <button class="button" type="submit" disabled
-                        th:text="${registration ? 'Kreiraj nalog' : 'Prijavi se'}">Prijavi se</button>
+                        th:text="${registration ? 'Create account' : 'Log in'}">Log in</button>
             </form>
 
             <p class="account-switch" th:if="${registration}">
-                Već imaš nalog? <a th:href="@{/login}">Prijavi se</a>
+                Already have an account? <a th:href="@{/login}">Log in</a>
             </p>
             <p class="account-switch" th:unless="${registration}">
-                Nemaš nalog? <a th:href="@{/registracija}">Registruj se</a>
+                Need an account? <a th:href="@{/registracija}">Sign up</a>
             </p>
         </div>
     </main>

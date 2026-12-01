@@ -1,14 +1,18 @@
-<dialog th:fragment="menu" id="catalog-menu" class="catalog-menu" aria-label="Kategorije kataloga">
+<dialog th:fragment="menu" id="catalog-menu" class="catalog-menu" aria-label="Catalog categories">
     <form method="dialog" class="catalog-menu-close">
-        <button class="button" aria-label="Zatvori meni">×</button>
+        <button class="button" aria-label="Close menu">×</button>
     </form>
     <nav aria-label="Kategorije">
-        <a href="/?kategorija=filmovi#katalog"><span class="catalog-icon catalog-icon--film" aria-hidden="true"></span>Filmovi</a>
-        <a href="/?kategorija=serije#katalog"><span class="catalog-icon catalog-icon--tv" aria-hidden="true"></span>Serije</a>
-        <a href="/?kategorija=najbolje-ocenjeno#katalog"><span class="catalog-icon catalog-icon--star" aria-hidden="true"></span>Najbolje ocenjeno</a>
+        <a href="/?kategorija=filmovi#katalog"><span class="catalog-icon catalog-icon--film" aria-hidden="true"></span>Movies</a>
+        <a href="/?kategorija=serije#katalog"><span class="catalog-icon catalog-icon--tv" aria-hidden="true"></span>TV Shows</a>
+        <a href="/?kategorija=najbolje-ocenjeno#katalog"><span class="catalog-icon catalog-icon--star" aria-hidden="true"></span>Top Rated</a>
         <details>
-            <summary><span class="catalog-icon catalog-icon--genres" aria-hidden="true"></span>Žanrovi</summary>
-            <div class="genre-options"></div>
+            <summary><span class="catalog-icon catalog-icon--genres" aria-hidden="true"></span>Genres</summary>
+            <div class="genre-options">
+                <a th:each="genre : ${catalogGenres}" th:href="@{/(genre=${genre._key})} + '#katalog'"
+                   th:attr="aria-current=${genre.name == selectedGenre ? 'page' : null}"
+                   th:text="${genre.name}"></a>
+            </div>
         </details>
     </nav>
 </dialog>

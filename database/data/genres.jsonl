@@ -1,0 +1,20 @@
+{"_key":"37176","name":"Action","normalized":"action"}
+{"_key":"37177","name":"Adventure","normalized":"adventure"}
+{"_key":"37178","name":"Animation","normalized":"animation"}
+{"_key":"37179","name":"Comedy","normalized":"comedy"}
+{"_key":"37180","name":"Crime","normalized":"crime"}
+{"_key":"37181","name":"Drama","normalized":"drama"}
+{"_key":"37182","name":"Family","normalized":"family"}
+{"_key":"37183","name":"Fantasy","normalized":"fantasy"}
+{"_key":"37184","name":"History","normalized":"history"}
+{"_key":"37185","name":"Horror","normalized":"horror"}
+{"_key":"37186","name":"Mystery","normalized":"mystery"}
+{"_key":"37187","name":"Romance","normalized":"romance"}
+{"_key":"37188","name":"Science Fiction","normalized":"science fiction"}
+{"_key":"37189","name":"Thriller","normalized":"thriller"}
+{"_key":"37190","name":"War","normalized":"war"}
+{"_key":"37191","name":"Western","normalized":"western"}
+{"_key":"37426","name":"Medical","normalized":"medical"}
+{"_key":"37427","name":"Supernatural","normalized":"supernatural"}
+{"_key":"37428","name":"Legal","normalized":"legal"}
+{"_key":"37429","name":"Espionage","normalized":"espionage"}

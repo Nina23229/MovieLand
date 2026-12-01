@@ -1,0 +1,4 @@
+{
+  "database": "movieland",
+  "collections": ["genres", "contents", "seasons", "episodes"]
+}

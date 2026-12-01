@@ -1,0 +1,37 @@
+/* Iste bordo nijanse i svetao tekst kao na početnoj strani. */
+.details-page { max-width: 1120px; margin: auto; padding: 32px 5% 64px; }
+.title-layout { display: grid; grid-template-columns: minmax(210px, 34%) 1fr; gap: clamp(24px, 5vw, 64px); align-items: start; margin: 24px 0 36px; }
+.title-layout h1 { font-size: clamp(2.3rem, 5vw, 4rem); margin: .2em 0; }
+.details-page small, .metadata { color: #d3b6c1; }
+.details-page small { font-weight: bold; letter-spacing: .08em; }
+.film-poster { position: relative; overflow: hidden; aspect-ratio: 2/3; border-radius: 8px; background: linear-gradient(145deg,#45313c,#231820 48%,#600824); display: grid; align-items: end; }
+.film-poster span { padding: 9%; font-size: clamp(1.45rem, 4vw, 3rem); font-weight: bold; overflow-wrap: anywhere; }
+.film-poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.synopsis,.episode-preview p,.review-entry p { line-height: 1.65; }
+.details-page dl { display: grid; grid-template-columns: auto 1fr; gap: 14px 20px; }
+.details-page dt { font-weight: bold; } .details-page dd { margin: 0; }
+.details-section { border-top: 1px solid #77505f; padding: 24px 0; }
+.choices { display:flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.choices a { padding: 9px 14px; border: 1px solid #77505f; border-radius: 5px; }
+.choices a[aria-current=true], .choices a:hover { background:#800020; color:white; }
+.episode-preview { display:flex; gap:24px; align-items:center; padding:18px 0; }
+.episode-preview img { width:42%; aspect-ratio:16/9; object-fit:cover; border-radius:6px; }
+.episode-preview h3 { font-size:1.5rem; margin:.4em 0; }
+.details-page fieldset { border:0; padding:0; margin:0 0 16px; }
+.rating { display:inline-flex; gap:4px; }
+.rating label { cursor:pointer; font-size:2rem; color:#85747c; position:relative; }
+.rating input { position:absolute; opacity:0; }
+.rating label:has(input:checked),.rating label:has(~ label input:checked) {color:#f4ba58;}
+.rating label:focus-within {outline:2px solid #f5edf0;}
+.details-page textarea { display:block; width:100%; resize:vertical; padding:12px; margin:8px 0 14px; background:#211a20; color:inherit; border:1px solid #77505f; border-radius:8px; font:inherit; }
+.review-entry { margin-top:20px; border-top:1px solid #543e48; padding-top:15px; overflow-wrap:anywhere; }
+@media(max-width:650px){.title-layout {grid-template-columns:1fr;} .title-layout .film-poster {width:min(70%,300px);} .episode-preview {display:block;} .episode-preview img {width:100%;} }
+/* Kartica diktira širinu postera, nezavisno od dužine naslova. */
+.cards .card > a { display: block; width: 100%; margin: 0; }
+.cards .film-poster { width: 100%; border-radius: 0; }
+.cards .film-poster span { font-size: clamp(1.25rem, 2.4vw, 2rem); }
+.cards .card h3 { margin: 16px 16px 6px; }
+.cards .card p { margin: 0 16px 16px; }
+
+.card-watchlist { margin: 0 16px 16px; }
+.watchlist-add:disabled { opacity: .7; cursor: default; }

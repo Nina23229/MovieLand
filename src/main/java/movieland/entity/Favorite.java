@@ -3,5 +3,5 @@ package movieland.entity;
 public class Favorite {
 	private Long id;
     private User user;
-    private Movie movie;
+    private Content content;
 }

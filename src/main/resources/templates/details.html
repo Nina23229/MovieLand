@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="|${c.title} · MovieLand|"></title>
+    <link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/details.css">
+</head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="details-page" th:with="series=${c.type == 'TV series'}">
+    <a href="/#katalog">← Catalog</a>
+    <!-- Isti raspored za oba tipa naslova. Trajanje filma i broj sezona razlikuju se. -->
+    <section class="title-layout">
+        <div th:replace="~{fragments/poster :: poster(${c})}"></div>
+        <div>
+            <small th:text="${series ? 'TV SERIES' : 'MOVIE'}"></small>
+            <h1 th:text="${c.title}"></h1>
+            <p class="metadata"><span th:text="${c['releaseYear']}"></span><span th:if="${series}" th:text="|–${c['endYear'] ?: 'Present'}|"></span>
+                <span th:if="${series}" th:text="| · Seasons: ${ss.size()}|"></span>
+                <span th:if="${!series and c['durationMinutes'] != null}" th:text="| · ${c.durationMinutes} min|"></span>
+                <span th:if="${c['genre']}" th:text="| · ${#strings.listJoin(c.genre, ', ')}|"></span>
+            </p>
+            <p class="synopsis" th:text="${c['description']}"></p>
+            <dl>
+                <th:block th:if="${c['director']}"><dt>Director</dt><dd th:text="${c.director}"></dd></th:block>
+                <th:block th:if="${c['actors']}"><dt>Main cast</dt><dd th:text="${#strings.listJoin(c.actors, ', ')}"></dd></th:block>
+                <th:block th:if="${c['production']}"><dt>Production</dt><dd th:text="${#strings.listJoin(c.production, ', ')}"></dd></th:block>
+            </dl>
+            <p th:if="${c['sourceUrl']}"><a th:href="${c['sourceUrl']}">Data from TVmaze</a></p>
+            <button th:replace="~{fragments/watchlist :: add}"></button>
+        </div>
+    </section>
+    <!-- Parametri u linku pamte koju sezonu i epizodu korisnik gleda. -->
+    <section id="epizode" class="details-section" th:if="${series}">
+        <h2>Seasons and episodes</h2>
+        <p th:if="${ss.isEmpty()}">No seasons yet.</p>
+        <nav aria-label="Seasons" class="choices">
+            <a th:each="item : ${ss}" th:href="@{/content/{id}(id=${c._key},season=${item._key})} + '#epizode'"
+               th:attr="aria-current=${item._key == s._key ? 'true' : null}" th:text="|Season ${item.seasonNumber}|"></a>
+        </nav>
+        <nav aria-label="Episodes" class="choices">
+            <a th:each="item : ${es}" th:href="@{/content/{id}(id=${c._key},season=${s._key},episode=${item._key})} + '#epizode'"
+               th:attr="aria-current=${item._key == ep._key ? 'true' : null}" th:text="|E${item.episodeNumber}|"></a>
+        </nav>
+        <p th:if="${s != null and es.isEmpty()}">No episodes are available for this season.</p>
+        <article class="episode-preview" th:if="${ep != null}">
+            <img th:if="${ep['imageUrl']}" th:src="${ep.imageUrl}" alt="">
+            <div><small th:text="|S${s.seasonNumber} · E${ep.episodeNumber}|"></small>
+                <h3 th:text="${ep.title}"></h3><span th:text="${ep['airDate']}"></span>
+                <span th:if="${ep['durationMinutes']}" th:text="| · ${ep.durationMinutes} min|"></span>
+                <p th:if="${ep['description']}" th:text="${ep.description}"></p></div>
+        </article>
+    </section>
+    <!-- Forma je vezana za ceo naslov, čak i kada je izabrana pojedinačna epizoda. -->
+    <section id="recenzije" class="details-section">
+        <h2>Reviews</h2>
+        <p th:if="${average != null}" th:text="|Average rating: ${#numbers.formatDecimal(average,1,1)} / 5|"></p>
+        <form>
+            <fieldset disabled><legend th:text="${series ? 'Your rating for this series' : 'Your rating for this movie'}"></legend>
+                <div class="rating"><label th:each="n : ${#numbers.sequence(1,5)}">
+                    <input type="radio" name="rating" th:value="${n}" required>
+                    <span aria-hidden="true">★</span><span class="sr-only" th:text="|${n} out of 5|"></span>
+                </label></div></fieldset>
+            <label for="comment">Your review</label>
+            <textarea id="comment" name="comment" rows="3" maxlength="2000" disabled></textarea>
+            <button class="button" type="button" disabled>Post review</button>
+        </form>
+        <p th:if="${reviews.isEmpty()}">No reviews yet.</p>
+        <article class="review-entry" th:each="review : ${reviews}">
+            <strong th:text="|★ ${review.rating} / 5|"></strong>
+            <p th:text="${review.comment}"></p>
+        </article>
+    </section>
+</main>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body></html>

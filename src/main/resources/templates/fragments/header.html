@@ -1,5 +1,5 @@
 <header th:fragment="header" class="header">
-    <button class="button catalog-menu-button" type="button" aria-label="Otvori meni" aria-controls="catalog-menu">
+    <button class="button catalog-menu-button" type="button" aria-label="Open menu" aria-controls="catalog-menu">
         <span class="hamburger" aria-hidden="true"></span>
     </button>
 	<a class="logo" href="/">
@@ -8,20 +8,20 @@
 
     <nav th:replace="~{fragments/navbar :: navbar}"></nav>
 
-    <a class="button watchlist-link" href="/omiljeni">
+    <button type="button" class="button watchlist-link watchlist-add" disabled>
         <span class="watchlist-icon" aria-hidden="true"></span>
         Watchlist
-    </a>
+    </button>
 
     <div class="account-menu">
         <details>
-            <summary class="button account-link" aria-label="Korisnički nalog" aria-controls="account-options">
+            <summary class="button account-link" aria-label="Account" aria-controls="account-options">
                 <span class="account-icon" aria-hidden="true"></span>
             </summary>
         </details>
         <div id="account-options" class="account-options">
-            <a href="/login">Prijava</a>
-            <a href="/registracija">Registracija</a>
+            <a href="/login">Log In</a>
+            <a href="/registracija">Sign Up</a>
         </div>
     </div>
     <th:block th:replace="~{fragments/catalog-menu :: menu}"></th:block>

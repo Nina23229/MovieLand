@@ -1,65 +1,30 @@
 <main th:fragment="home">
     <section class="hero">
-        <p class="subtitle">Tvoj svet filmova i serija</p>
-        <h1>Pronađi svoju sledeću<br>omiljenu priču.</h1>
-        <p>Pretraži naslove, pročitaj recenzije i podeli svoje utiske.</p>
+        <p class="subtitle">Movies and TV shows</p>
+        <h1>Find your next<br>favorite story.</h1>
+        <p>Find titles, read reviews, and share your thoughts.</p>
     </section>
 
     <section class="catalog" id="katalog">
         <div class="section-heading">
-            <h2>Izdvajamo iz kataloga</h2>
-            <span>Filmovi i serije za tvoju listu</span>
+            <h2 th:text="${selectedGenre ?: 'Explore the catalog'}"></h2>
+            <span>Movies and TV shows for your Watchlist</span>
         </div>
 
-        <p class="catalog-status" hidden></p>
+        <p th:if="${selectedGenre}"><a href="/#katalog">Show all titles</a></p>
         <div class="cards">
-            <article class="card">
-                <div class="poster poster-one">
-                    <span class="badge">Film</span>
-                    <span class="poster-title">INTERSTELLAR</span>
-                </div>
-                <div class="card-content">
-                    <h3>Interstellar</h3>
-                    <p>2014 · Naučna fantastika</p>
-                    <a href="/filmovi/1">Pogledaj detalje →</a>
-                </div>
-            </article>
-
-            <article class="card">
-                <div class="poster poster-two">
-                    <span class="badge">Film</span>
-                    <span class="poster-title">INCEPTION</span>
-                </div>
-                <div class="card-content">
-                    <h3>Inception</h3>
-                    <p>2010 · Triler</p>
-                    <a href="/filmovi/2">Pogledaj detalje →</a>
-                </div>
-            </article>
-
-            <article class="card">
-                <div class="poster poster-three">
-                    <span class="badge">Serija</span>
-                    <span class="poster-title">BREAKING<br>BAD</span>
-                </div>
-                <div class="card-content">
-                    <h3>Breaking Bad</h3>
-                    <p>2008 · Drama</p>
-                    <a href="/serije/3">Pogledaj detalje →</a>
-                </div>
-            </article>
-
-            <article class="card">
-                <div class="poster poster-four">
-                    <span class="badge">Serija</span>
-                    <span class="poster-title">DARK</span>
-                </div>
-                <div class="card-content">
-                    <h3>Dark</h3>
-                    <p>2017 · Misterija</p>
-                    <a href="/serije/4">Pogledaj detalje →</a>
+            <!-- Svaka kartica otvara detalje dokumenta po ArangoDB ključu. -->
+            <article class="card" th:each="item : ${titles}">
+                <a th:href="@{/content/{id}(id=${item._key})}">
+                    <div th:replace="~{fragments/poster :: poster(${item})}"></div>
+                    <h3 th:text="${item.title}"></h3>
+                    <p th:text="|${item.type == 'TV series' ? 'TV Show' : 'Movie'} · ${item['releaseYear'] ?: ''}|"></p>
+                </a>
+                <div class="card-watchlist">
+                    <button th:replace="~{fragments/watchlist :: add}"></button>
                 </div>
             </article>
         </div>
+        <p th:if="${titles.isEmpty()}">No titles found.</p>
     </section>
 </main>

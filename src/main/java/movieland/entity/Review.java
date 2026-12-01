@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 public class Review {
 	private Long id;
     private User user;
-    private Movie movie;
+    private Content content;
     private Integer rating;
     private String comment;
     private LocalDateTime createdAt;

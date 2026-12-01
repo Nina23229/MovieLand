@@ -8,8 +8,8 @@ public abstract class Content {
     private Integer releaseYear;
     private String contentType;
     private String posterPath;
-    private Production production;
-    private List<Person> actors;
+    private String production;
+    private String actors;
     private List<Genre> genres;
-    private List<Person> directors;
+    private String directors;
 }

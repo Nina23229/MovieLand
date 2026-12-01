@@ -50,7 +50,19 @@
 			<artifactId>spring-boot-starter-webmvc-test</artifactId>
 			<scope>test</scope>
 		</dependency>
-	</dependencies>
+		<dependency>
+    <groupId>com.arangodb</groupId>
+    <artifactId>arangodb-spring-data</artifactId>
+    <version>5.1.0</version>
+</dependency>
+	        <!-- JSON-P implementacija potrebna Thymeleaf-u uz ArangoDB biblioteke. -->
+        <dependency>
+            <groupId>org.eclipse.parsson</groupId>
+            <artifactId>parsson</artifactId>
+            <version>1.1.7</version>
+            <scope>runtime</scope>
+        </dependency>
+    </dependencies>
 
 	<build>
 		<plugins>
