@@ -1,6 +1,8 @@
 package movieland.controller;
 
 import movieland.service.CatalogService;
+import movieland.service.ReviewService;
+import java.security.Principal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -11,10 +13,12 @@ import org.springframework.web.server.ResponseStatusException;
 @Controller
 public class HomeController {
     private final CatalogService catalog;
+    private final ReviewService reviews;
 
-    // Spring prosleđuje servis koji čita podatke iz baze.
-    public HomeController(CatalogService catalog) {
+    // Spring prosleđuje servise koji čitaju podatke iz baze.
+    public HomeController(CatalogService catalog, ReviewService reviews) {
         this.catalog = catalog;
+        this.reviews = reviews;
     }
 
     // Učitava listu žanrova za meni u zaglavlju.
@@ -40,12 +44,14 @@ public class HomeController {
     // Ključ naslova je u putanji. Sezona i epizoda dolaze iz parametara URL-a.
     @GetMapping("/content/{key}")
     public String details(@PathVariable String key, @RequestParam(defaultValue = "") String season,
-                          @RequestParam(defaultValue = "") String episode, Model model) {
+                          @RequestParam(defaultValue = "") String episode, Principal principal, Model model) {
         var data = catalog.details(key, season, episode);
         // Za nepoznat naslov vraća HTTP 404.
         if (data == null) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         // Prosleđuje podatke o naslovu, sezonama i epizodama šablonu details.html.
         model.addAllAttributes(data);
+        // Recenzija prijavljenog korisnika, da bi forma bila popunjena za izmenu (gost dobija null).
+        model.addAttribute("myReview", reviews.findMine(principal == null ? null : principal.getName(), key));
         return "details";
     }
 }

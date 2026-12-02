@@ -27,3 +27,29 @@ $env:MOVIELAND_ARANGO_PASSWORD = ''
 Replace the example values with your own credentials. In Eclipse, set the same variables in **Run Configurations > Environment** and run `movieland.MovielandApplication` as a Java application.
 
 Open [MovieLand](http://localhost:8080/). Series metadata comes from [TVmaze](https://www.tvmaze.com/api).
+
+## Accounts and demo data
+
+On the first start the application adds 100 demo users (`@example.com`, password `movieland123`) with about 750 reviews. Set `movieland.demo-data.enabled=false` in `application.properties` to skip this.
+
+If the database has no administrator, the application creates one from `movieland.admin.email` and `movieland.admin.password` in `application.properties` (by default `admin@movieland.com` / `admin12345`). Log in with that account and open **Admin panel** from the account menu. A user becomes an administrator when the `role` field of their document in the `users` collection is `ADMIN`.
+
+Posters uploaded in the admin panel are saved in the `uploads/posters` folder of the project and are not committed to Git.
+
+## Share your database with the team
+
+To share the current state of your database (new titles, seasons, demo users, reviews and uploaded posters), run from the project root:
+
+```powershell
+python database/export.py
+```
+
+It writes every collection to `database/data`, copies uploaded posters to `database/posters` and updates `schema.json`. Real user accounts are left out by default; add `--include-personal` to export them too. Commit and push the `database` folder.
+
+Teammates pull the changes and run:
+
+```powershell
+python database/import.py --fresh
+```
+
+`--fresh` deletes their local `movieland` database first, so it matches the files exactly. Without it, the import only adds documents whose keys are new.

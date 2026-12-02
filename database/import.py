@@ -3,6 +3,7 @@ import argparse
 import base64
 import getpass
 import json
+import shutil
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import quote
@@ -14,6 +15,8 @@ def main():
     parser.add_argument("--url", default="http://127.0.0.1:8529")
     parser.add_argument("--user", default="root")
     parser.add_argument("--database", help="Override the database name in schema.json")
+    parser.add_argument("--fresh", action="store_true",
+                        help="Delete the database first, so it matches the data files exactly")
     args = parser.parse_args()
     folder = Path(__file__).resolve().parent
     schema = json.loads((folder / "schema.json").read_text(encoding="utf-8"))
@@ -28,9 +31,9 @@ def main():
     base = args.url.rstrip("/") + "/_db/"
     target = quote(database, safe="")
 
-    def call(db, path, payload=None, expected_conflict=False):
+    def call(db, path, payload=None, expected_conflict=False, method=None):
         data = json.dumps(payload).encode("utf-8") if payload is not None else None
-        request = Request(base + db + "/_api/" + path, data=data, headers=headers)
+        request = Request(base + db + "/_api/" + path, data=data, headers=headers, method=method)
         try:
             with urlopen(request, timeout=60) as response:
                 return json.load(response)
@@ -40,6 +43,9 @@ def main():
                 return None
             raise SystemExit(f"{path}: {message.get('errorMessage', error.reason)}") from error
 
+    if args.fresh and database in call("_system", "database/user")["result"]:
+        call("_system", "database/" + target, method="DELETE")
+        print(f"{database}: old database deleted")
     if database not in call("_system", "database/user")["result"]:
         call("_system", "database", {"name": database}, expected_conflict=True)
     existing = {item["name"] for item in call(target, "collection")["result"]}
@@ -61,6 +67,16 @@ def main():
                 call(target, "cursor", {"query": query, "bindVars": {"@collection": name, "documents": batch}})
                 count += len(batch)
         print(f"{name}: {count} records processed")
+
+    # Posteri koje je admin otpremio (export.py ih čuva u database/posters) vraćaju se u uploads/posters.
+    posters = folder / "posters"
+    if posters.is_dir():
+        uploads = folder.parent / "uploads" / "posters"
+        uploads.mkdir(parents=True, exist_ok=True)
+        files = [path for path in posters.iterdir() if path.is_file()]
+        for path in files:
+            shutil.copy2(path, uploads / path.name)
+        print(f"posters: {len(files)} uploaded poster(s) copied")
 
 
 if __name__ == "__main__":

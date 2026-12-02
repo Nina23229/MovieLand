@@ -8,22 +8,62 @@
 
     <nav th:replace="~{fragments/navbar :: navbar}"></nav>
 
-    <button type="button" class="button watchlist-link watchlist-add" disabled>
+    <!-- Prijavljen korisnik otvara svoju listu, a gost posle klika dobija poruku da se prijavi. -->
+    <a th:if="${currentUser != null}" class="button watchlist-link" th:href="@{/watchlist}">
+        <span class="watchlist-icon" aria-hidden="true"></span>
+        Watchlist
+        <span class="watchlist-count" th:classappend="${watchlistKeys.isEmpty()} ? 'is-empty'"
+              th:text="${watchlistKeys.size()}"></span>
+    </a>
+    <button th:if="${currentUser == null}" type="button" class="button watchlist-link watchlist-guest">
         <span class="watchlist-icon" aria-hidden="true"></span>
         Watchlist
     </button>
 
     <div class="account-menu">
-        <details>
-            <summary class="button account-link" aria-label="Account" aria-controls="account-options">
-                <span class="account-icon" aria-hidden="true"></span>
-            </summary>
-        </details>
-        <div id="account-options" class="account-options">
-            <a href="/login">Log In</a>
-            <a href="/registracija">Sign Up</a>
+        <!-- Klik na ikonicu: prijavljen korisnik ide na svoj profil, gost na stranicu za prijavu. -->
+        <a class="button account-link"
+           th:href="${currentUser != null} ? @{/profil} : @{/login}"
+           th:attr="aria-label=${currentUser != null ? 'My profile' : 'Log in'}">
+            <span class="account-icon" aria-hidden="true"></span>
+        </a>
+        <!-- Padajući meni se otvara kad se mišem pređe preko ikonice (ili Tab-om sa tastature). -->
+        <div class="account-options">
+            <!-- Gost vidi prijavu i registraciju. -->
+            <th:block th:if="${currentUser == null}">
+                <a class="account-option" th:href="@{/login}">Log In</a>
+                <a class="account-option" th:href="@{/registracija}">Sign Up</a>
+            </th:block>
+            <!-- Prijavljen korisnik vidi svoj email, link do profila i odjavu.
+                 Odjava mora biti POST forma zbog zaštite (CSRF). -->
+            <th:block th:if="${currentUser != null}">
+                <div class="account-summary">
+                    <span class="account-avatar" aria-hidden="true"
+                          th:text="${#strings.toUpperCase(#strings.substring(currentUser, 0, 1))}"></span>
+                    <span class="account-summary-text">
+                        <span class="account-summary-label" th:text="${isAdmin ? 'Administrator' : 'Signed in as'}">Signed in as</span>
+                        <span class="account-user" th:text="${currentUser}" th:title="${currentUser}"></span>
+                    </span>
+                </div>
+                <!-- Samo admin (uloga ADMIN u bazi) vidi link do admin panela. -->
+                <a class="account-option account-option--admin" th:if="${isAdmin}" th:href="@{/admin}">Admin panel</a>
+                <a class="account-option" th:href="@{/profil}">My profile</a>
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit" class="account-option account-logout">Log Out</button>
+                </form>
+            </th:block>
         </div>
     </div>
     <th:block th:replace="~{fragments/catalog-menu :: menu}"></th:block>
+
+    <!-- Podaci za watchlist.js: da li je korisnik prijavljen i CSRF token za zahteve serveru.
+         Token šaljemo samo prijavljenom korisniku, jer gost ne šalje zahteve za Watchlist. -->
+    <div id="watchlist-config" hidden
+         th:attr="data-logged-in=${currentUser != null},data-csrf-header=${currentUser != null ? _csrf?.headerName : null},data-csrf-token=${currentUser != null ? _csrf?.token : null}"></div>
+    <!-- Mala poruka (toast) koja se pojavi dole na ekranu, npr. "You are not logged in". -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
     <script src="/js/catalog-menu.js" defer></script>
+    <script src="/js/watchlist.js" defer></script>
+    <script src="/js/confirm.js" defer></script>
 </header>

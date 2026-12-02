@@ -31,3 +31,9 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Posteri koje admin otpremi (lokalni fajlovi) ###
+uploads/
+
+### Eclipse izlazni folder (kopije fajlova koje Eclipse sam pravi) ###
+bin/

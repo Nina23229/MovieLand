@@ -1,4 +1,12 @@
 {
   "database": "movieland",
-  "collections": ["genres", "contents", "seasons", "episodes"]
+  "collections": [
+    "genres",
+    "contents",
+    "seasons",
+    "episodes",
+    "users",
+    "reviews",
+    "watchlist"
+  ]
 }

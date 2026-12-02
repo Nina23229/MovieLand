@@ -34,4 +34,56 @@
 .cards .card p { margin: 0 16px 16px; }
 
 .card-watchlist { margin: 0 16px 16px; }
-.watchlist-add:disabled { opacity: .7; cursor: default; }
+/* Dok server ne odgovori, dugme je privremeno isključeno. */
+.watchlist-add:disabled { opacity: .7; cursor: progress; }
+
+/* Recenzije: zaglavlje sa prosečnom ocenom, forma, poziv za prijavu i lista recenzija. */
+.reviews-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; }
+.reviews-head h2 { margin: 0; }
+.rating-summary { display: inline-flex; align-items: baseline; gap: 6px; margin: 0; color: #c4b2bb; }
+.rating-summary strong { color: #f5edf0; font-size: 1.4rem; }
+.rating-summary-star { color: #f4ba58; font-size: 1.3rem; }
+.details-section .account-message { margin: 18px 0 0; }
+
+.review-box, .review-login { margin: 20px 0 8px; padding: 22px; border: 1px solid #49303c; border-radius: 12px; background: #211a20; }
+.review-form label[for=comment] { font-weight: bold; }
+.details-page .review-form legend { margin-bottom: 6px; font-weight: bold; }
+.details-page .review-form textarea { background: #121014; }
+.details-page .review-form textarea:focus-visible { border-color: #f09ab1; outline: none; }
+.review-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+.review-actions .review-delete { margin-right: auto; }
+
+/* Zvezdice u formi: pređeš mišem preko 4. zvezdice i zasvetle prve četiri. */
+.rating label { line-height: 1; transition: color .1s ease, transform .1s ease; }
+.rating label:hover { transform: scale(1.12); }
+.rating:hover label:hover, .rating:hover label:has(~ label:hover) { color: #f4ba58; }
+.rating:hover label:not(:hover):not(:has(~ label:hover)) { color: #85747c; }
+
+.review-login { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.review-login p { margin: 0; color: #c4b2bb; }
+.review-login-actions { display: flex; gap: 10px; }
+
+.reviews-empty { color: #c4b2bb; }
+.review-entry { margin-top: 0; padding: 20px 0; }
+.review-entry + .review-entry { margin-top: 0; }
+.review-entry p { margin: 12px 0 0; color: #e6dbe0; }
+.review-meta { display: flex; align-items: center; gap: 12px; }
+.review-avatar { flex-basis: 40px; }
+.review-author { display: grid; gap: 2px; min-width: 0; }
+.review-author strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.review-date { color: #a8949e; font-size: 13px; }
+.review-stars { margin-left: auto; font-size: 1.05rem; letter-spacing: 2px; white-space: nowrap; }
+.review-stars-filled { color: #f4ba58; }
+.review-stars-empty { color: #4f3d46; }
+
+@media (max-width: 540px) {
+    .review-box, .review-login { padding: 16px; }
+    .review-login-actions, .review-login-actions .button { width: 100%; text-align: center; }
+    .review-actions { flex-direction: column-reverse; }
+    .review-actions .button { width: 100%; }
+}
+
+/* Dugme za brisanje recenzije (vidi ga samo admin). */
+.review-admin { margin: 10px 0 0; }
+.review-admin-delete { padding: 6px 12px; border: 1px solid #a32646; border-radius: 6px; background: transparent; color: #ff9fb4; font: inherit; font-size: 13px; cursor: pointer; }
+.review-admin-delete:hover { background: #5c1027; color: #ffffff; }

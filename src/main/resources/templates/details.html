@@ -27,7 +27,7 @@
                 <th:block th:if="${c['production']}"><dt>Production</dt><dd th:text="${#strings.listJoin(c.production, ', ')}"></dd></th:block>
             </dl>
             <p th:if="${c['sourceUrl']}"><a th:href="${c['sourceUrl']}">Data from TVmaze</a></p>
-            <button th:replace="~{fragments/watchlist :: add}"></button>
+            <button th:replace="~{fragments/watchlist :: add(${c})}"></button>
         </div>
     </section>
     <!-- Parametri u linku pamte koju sezonu i epizodu korisnik gleda. -->
@@ -51,24 +51,86 @@
                 <p th:if="${ep['description']}" th:text="${ep.description}"></p></div>
         </article>
     </section>
-    <!-- Forma je vezana za ceo naslov, čak i kada je izabrana pojedinačna epizoda. -->
+    <!-- Recenzije su vezane za ceo naslov, čak i kada je izabrana pojedinačna epizoda.
+         Podatke šalju CatalogService.details() (reviews, average) i HomeController (myReview). -->
     <section id="recenzije" class="details-section">
-        <h2>Reviews</h2>
-        <p th:if="${average != null}" th:text="|Average rating: ${#numbers.formatDecimal(average,1,1)} / 5|"></p>
-        <form>
-            <fieldset disabled><legend th:text="${series ? 'Your rating for this series' : 'Your rating for this movie'}"></legend>
-                <div class="rating"><label th:each="n : ${#numbers.sequence(1,5)}">
-                    <input type="radio" name="rating" th:value="${n}" required>
-                    <span aria-hidden="true">★</span><span class="sr-only" th:text="|${n} out of 5|"></span>
-                </label></div></fieldset>
-            <label for="comment">Your review</label>
-            <textarea id="comment" name="comment" rows="3" maxlength="2000" disabled></textarea>
-            <button class="button" type="button" disabled>Post review</button>
-        </form>
-        <p th:if="${reviews.isEmpty()}">No reviews yet.</p>
+        <div class="reviews-head">
+            <h2>Reviews</h2>
+            <p class="rating-summary" th:if="${average != null}">
+                <span class="rating-summary-star" aria-hidden="true">★</span>
+                <strong th:text="${#numbers.formatDecimal(average, 1, 1)}">4.2</strong>
+                <span>/ 5</span>
+                <span class="rating-summary-count"
+                      th:text="|· ${reviews.size()} ${reviews.size() == 1 ? 'review' : 'reviews'}|"></span>
+            </p>
+        </div>
+
+        <!-- Poruke posle slanja forme (šalje ih ReviewController). -->
+        <p class="account-message account-message--success" role="status"
+           th:if="${reviewSuccess}" th:text="${reviewSuccess}"></p>
+        <p class="account-message account-message--error" role="alert"
+           th:if="${reviewError}" th:text="${reviewError}"></p>
+
+        <!-- Prijavljen korisnik: forma za novu recenziju ili izmenu postojeće.
+             Posle greške forma zadržava ono što je korisnik upisao (reviewRating, reviewComment). -->
+        <div class="review-box" th:if="${currentUser != null}"
+             th:with="draftRating=${reviewRating ?: (myReview != null ? myReview.rating : 0)}, draftComment=${reviewComment ?: (myReview != null ? myReview.comment : '')}">
+            <form class="review-form" method="post" th:action="@{/content/{id}/reviews(id=${c._key})}">
+                <input type="hidden" name="season" th:value="${param.season != null ? param.season[0] : ''}">
+                <input type="hidden" name="episode" th:value="${param.episode != null ? param.episode[0] : ''}">
+                <fieldset>
+                    <legend th:text="${myReview != null ? 'Your rating' : (series ? 'Rate this series' : 'Rate this movie')}">Rate this title</legend>
+                    <div class="rating">
+                        <label th:each="n : ${#numbers.sequence(1, 5)}">
+                            <input type="radio" name="rating" th:value="${n}" th:checked="${draftRating == n}" required>
+                            <span aria-hidden="true">★</span>
+                            <span class="sr-only" th:text="|${n} out of 5|"></span>
+                        </label>
+                    </div>
+                </fieldset>
+                <label for="comment" th:text="${myReview != null ? 'Your review' : 'Write a review'}">Write a review</label>
+                <textarea id="comment" name="comment" rows="4" minlength="3" maxlength="2000" required
+                          placeholder="What did you like or dislike?" th:text="${draftComment}"></textarea>
+                <div class="review-actions">
+                    <!-- Brisanje šalje istu formu na drugu adresu (formaction), bez provere polja. -->
+                    <button class="button button--secondary review-delete" type="submit" formnovalidate
+                            th:if="${myReview != null}"
+                            th:formaction="@{/content/{id}/reviews/delete(id=${c._key})}">Delete review</button>
+                    <button class="button" type="submit"
+                            th:text="${myReview != null ? 'Update review' : 'Post review'}">Post review</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Gost vidi poziv da se prijavi umesto forme. -->
+        <div class="review-login" th:if="${currentUser == null}">
+            <p>Want to rate this title and share your thoughts?</p>
+            <div class="review-login-actions">
+                <a class="button" th:href="@{/login}">Log in</a>
+                <a class="button button--secondary" th:href="@{/registracija}">Sign up</a>
+            </div>
+        </div>
+
+        <p class="reviews-empty" th:if="${reviews.isEmpty()}">No reviews yet. Be the first to review this title.</p>
         <article class="review-entry" th:each="review : ${reviews}">
-            <strong th:text="|★ ${review.rating} / 5|"></strong>
+            <div class="review-meta">
+                <span class="account-avatar review-avatar" aria-hidden="true" th:text="${review.initial}">A</span>
+                <div class="review-author">
+                    <strong th:text="${review.userName}">Ana Petrović</strong>
+                    <span class="review-date" th:text="${review.edited ? review.date + ' · edited' : review.date}">Dec 2, 2026</span>
+                </div>
+                <span class="review-stars" th:attr="aria-label=|${review.rating} out of 5 stars|">
+                    <span class="review-stars-filled" th:text="${review.stars}">★★★★</span><span
+                          class="review-stars-empty" th:text="${review.emptyStars}">★</span>
+                </span>
+            </div>
             <p th:text="${review.comment}"></p>
+            <!-- Admin može da obriše neprikladnu recenziju. -->
+            <form class="review-admin" method="post" th:if="${isAdmin}"
+                  th:action="@{/admin/reviews/{key}/delete(key=${review.key})}"
+                  data-confirm="Delete this review? This cannot be undone.">
+                <button class="review-admin-delete" type="submit">Delete review</button>
+            </form>
         </article>
     </section>
 </main>

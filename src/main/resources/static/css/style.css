@@ -62,52 +62,12 @@ a {
     background: #a32646;
 }
 
+/* Meni naloga u zaglavlju.
+   Klik na ikonicu vodi na profil (gost ide na prijavu),
+   a kad se mišem pređe preko ikonice, otvara se padajući meni. */
 .account-menu {
     position: relative;
     flex: 0 0 auto;
-}
-
-.account-link::marker {
-    content: "";
-}
-
-.account-link::-webkit-details-marker {
-    display: none;
-}
-
-.account-options {
-    position: absolute;
-    z-index: 1;
-    top: 100%;
-    right: 0;
-    display: none;
-    min-width: 150px;
-    padding: 4px;
-    border: 1px solid #77505f;
-    border-radius: 8px;
-    background: #211a20;
-}
-
-.account-menu:has(details[open]) .account-options,
-.account-options:focus-within {
-    display: block;
-}
-
-@media (hover: hover) {
-    .account-menu:hover .account-options {
-        display: block;
-    }
-}
-
-.account-options a {
-    display: block;
-    padding: 10px 12px;
-    border-radius: 4px;
-}
-
-.account-options a:hover,
-.account-options a:focus-visible {
-    background: #451326;
 }
 
 .account-link {
@@ -117,6 +77,63 @@ a {
     width: 44px;
     height: 44px;
     padding: 0;
+    border-radius: 50%;
+    transition: background 0.15s ease;
+}
+
+.account-options {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 290px;
+    padding: 6px;
+    border: 1px solid #49303c;
+    border-radius: 12px;
+    background: #211a20;
+    box-shadow: 0 16px 40px rgb(0 0 0 / 45%);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+}
+
+/* Nevidljiv "most" između ikonice i menija, da se meni ne zatvori
+   dok miš prelazi preko praznog prostora između njih. */
+.account-options::before {
+    position: absolute;
+    inset: -12px 0 auto;
+    height: 12px;
+    content: "";
+}
+
+/* Malo trouglo iznad menija, okrenuto ka ikonici. */
+.account-options::after {
+    position: absolute;
+    top: -6px;
+    right: 16px;
+    width: 10px;
+    height: 10px;
+    border-top: 1px solid #49303c;
+    border-left: 1px solid #49303c;
+    background: #211a20;
+    transform: rotate(45deg);
+    content: "";
+}
+
+/* Meni se otvara i sa tastature (Tab), ne samo mišem. */
+.account-menu:focus-within .account-options {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+@media (hover: hover) {
+    .account-menu:hover .account-options {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
 }
 
 .watchlist-link {
@@ -140,6 +157,11 @@ a {
 .watchlist-link:hover {
     background: transparent;
     color: #a32646;
+}
+
+.account-link:hover,
+.account-menu:focus-within .account-link {
+    background: rgb(128 0 32 / 12%);
 }
 
 .watchlist-icon {
@@ -680,4 +702,373 @@ footer {
 .account-switch a {
     color: #f09ab1;
     text-decoration: underline;
+}
+
+/* Poruke o grešci i uspehu na stranicama za registraciju i prijavu. */
+.account-message {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+}
+
+.account-message--error {
+    border: 1px solid #a32646;
+    background: #3a0f1d;
+    color: #ffd6e0;
+}
+
+.account-message--success {
+    border: 1px solid #3d7a55;
+    background: #12281c;
+    color: #d3f5e0;
+}
+
+/* Sadržaj padajućeg menija naloga. */
+.account-summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+    padding: 12px 10px 14px;
+    border-bottom: 1px solid #49303c;
+}
+
+.account-avatar {
+    display: grid;
+    flex: 0 0 40px;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #800020;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.account-summary-text {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+}
+
+.account-summary-label {
+    color: #c4b2bb;
+    font-size: 12px;
+}
+
+.account-user {
+    overflow: hidden;
+    color: #f5edf0;
+    font-size: 14px;
+    font-weight: bold;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.account-option {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #f5edf0;
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.account-option:hover,
+.account-option:focus-visible {
+    background: #451326;
+    outline-offset: -3px;
+}
+
+.account-options form {
+    margin: 6px 0 0;
+    padding-top: 6px;
+    border-top: 1px solid #49303c;
+}
+
+.account-logout {
+    color: #f09ab1;
+}
+
+/* Stranica profila (/profil). */
+.profile-panel {
+    width: min(100%, 560px);
+}
+
+.profile-head {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.profile-avatar {
+    flex-basis: 72px;
+    width: 72px;
+    height: 72px;
+    font-size: 32px;
+}
+
+.profile-head-text {
+    min-width: 0;
+}
+
+.account-panel .profile-head h1 {
+    margin: 0 0 4px;
+    font-size: clamp(26px, 4vw, 34px);
+}
+
+.profile-email {
+    margin: 0;
+    color: #c4b2bb;
+    overflow-wrap: anywhere;
+}
+
+.profile-details {
+    margin: 0 0 28px;
+    overflow: hidden;
+    border: 1px solid #49303c;
+    border-radius: 10px;
+}
+
+.profile-details div {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 12px;
+    padding: 14px 16px;
+}
+
+.profile-details div + div {
+    border-top: 1px solid #49303c;
+}
+
+.profile-details dt {
+    color: #c4b2bb;
+    font-size: 14px;
+}
+
+.profile-details dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.profile-actions form {
+    margin: 0;
+}
+
+.button--secondary {
+    padding: 11px 21px;
+    border: 1px solid #77505f;
+    background: transparent;
+    color: #f5edf0;
+}
+
+.button--secondary:hover {
+    background: #451326;
+}
+
+@media (max-width: 540px) {
+    .profile-details div {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .profile-actions {
+        flex-direction: column;
+    }
+
+    .profile-actions .button {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Watchlist: brojač u zaglavlju, dugme na karticama i detaljima, poruka (toast) i stranica /watchlist. */
+.watchlist-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #800020;
+    color: #ffffff;
+    font-size: 12px;
+    line-height: 1;
+}
+
+.watchlist-count.is-empty {
+    display: none;
+}
+
+.watchlist-add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: 1px solid #800020;
+    font-size: 14px;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.card-watchlist .watchlist-add {
+    width: 100%;
+}
+
+.watchlist-add.is-saved {
+    border-color: #77505f;
+    background: transparent;
+    color: #f5edf0;
+}
+
+.watchlist-add.is-saved:hover {
+    border-color: #a32646;
+    background: #451326;
+}
+
+/* Ikonica: plus kad naslov nije na listi, kvačica kad jeste. */
+.watchlist-add-icon {
+    position: relative;
+    flex: 0 0 12px;
+    width: 12px;
+    height: 12px;
+}
+
+.watchlist-add-icon::before,
+.watchlist-add-icon::after {
+    position: absolute;
+    top: 5px;
+    left: 0;
+    width: 12px;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+    content: "";
+}
+
+.watchlist-add-icon::after {
+    transform: rotate(90deg);
+}
+
+.watchlist-add.is-saved .watchlist-add-icon::before {
+    top: 1px;
+    left: 3px;
+    width: 5px;
+    height: 9px;
+    border: solid #f09ab1;
+    border-width: 0 2px 2px 0;
+    border-radius: 0;
+    background: transparent;
+    transform: rotate(45deg);
+}
+
+.watchlist-add.is-saved .watchlist-add-icon::after {
+    display: none;
+}
+
+.toast {
+    position: fixed;
+    z-index: 100;
+    bottom: 24px;
+    left: 50%;
+    width: max-content;
+    max-width: min(92vw, 540px);
+    padding: 14px 18px;
+    border: 1px solid #49303c;
+    border-left: 4px solid #f09ab1;
+    border-radius: 10px;
+    background: #211a20;
+    box-shadow: 0 16px 40px rgb(0 0 0 / 50%);
+    color: #f5edf0;
+    font-size: 14px;
+    line-height: 1.5;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 12px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.toast.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+.toast strong {
+    color: #ffffff;
+}
+
+.toast a {
+    color: #f09ab1;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.toast--success {
+    border-left-color: #5fb784;
+}
+
+.toast--error {
+    border-left-color: #e0526f;
+}
+
+.hero--compact {
+    padding-top: 48px;
+    padding-bottom: 32px;
+}
+
+.watchlist-empty {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    padding: 56px 24px;
+    border: 1px dashed #49303c;
+    border-radius: 12px;
+    background: #191419;
+    text-align: center;
+}
+
+.watchlist-empty[hidden] {
+    display: none;
+}
+
+.watchlist-empty h3 {
+    margin: 10px 0 0;
+    font-size: 22px;
+}
+
+.watchlist-empty p {
+    max-width: 380px;
+    margin: 0 0 16px;
+    color: #c4b2bb;
+    line-height: 1.6;
+}
+
+/* Velika ikonica trake (bookmark) za praznu listu. */
+.watchlist-empty-icon {
+    width: 34px;
+    height: 44px;
+    background: #800020;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+}
+
+/* Link do admin panela u meniju naloga (vidi ga samo admin). */
+.account-option--admin {
+    color: #f09ab1;
+    font-weight: bold;
 }

@@ -1,2 +1,11 @@
-<!-- Dugme predstavlja izgled buduće funkcije za prijavljene korisnike. -->
-<button th:fragment="add" type="button" class="button watchlist-add" disabled>+ Watchlist</button>
+<!-- Dugme za dodavanje naslova na Watchlist i uklanjanje sa nje.
+     Prijavljen korisnik dodaje i uklanja naslov klikom (watchlist.js šalje zahtev serveru).
+     Gost posle klika dobija poruku da mora da se prijavi.
+     watchlistKeys šalje CurrentUserAdvice: ključevi naslova koji su već na listi. -->
+<button th:fragment="add(item)" type="button" class="button watchlist-add"
+        th:with="saved=${watchlistKeys.contains(item._key)}"
+        th:classappend="${saved} ? 'is-saved'"
+        th:attr="data-key=${item._key},data-title=${item.title},aria-pressed=${saved}">
+    <span class="watchlist-add-icon" aria-hidden="true"></span>
+    <span class="watchlist-add-label" th:text="${saved ? 'In Watchlist' : 'Add to Watchlist'}">Add to Watchlist</span>
+</button>

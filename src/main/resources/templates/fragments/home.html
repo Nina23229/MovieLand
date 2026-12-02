@@ -13,17 +13,10 @@
 
         <p th:if="${selectedGenre}"><a href="/#katalog">Show all titles</a></p>
         <div class="cards">
-            <!-- Svaka kartica otvara detalje dokumenta po ArangoDB ključu. -->
-            <article class="card" th:each="item : ${titles}">
-                <a th:href="@{/content/{id}(id=${item._key})}">
-                    <div th:replace="~{fragments/poster :: poster(${item})}"></div>
-                    <h3 th:text="${item.title}"></h3>
-                    <p th:text="|${item.type == 'TV series' ? 'TV Show' : 'Movie'} · ${item['releaseYear'] ?: ''}|"></p>
-                </a>
-                <div class="card-watchlist">
-                    <button th:replace="~{fragments/watchlist :: add}"></button>
-                </div>
-            </article>
+            <!-- Svaka kartica otvara detalje dokumenta po ArangoDB ključu (fragments/card.html). -->
+            <th:block th:each="item : ${titles}">
+                <article th:replace="~{fragments/card :: card(${item})}"></article>
+            </th:block>
         </div>
         <p th:if="${titles.isEmpty()}">No titles found.</p>
     </section>

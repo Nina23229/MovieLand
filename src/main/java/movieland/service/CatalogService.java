@@ -33,7 +33,8 @@ public class CatalogService {
               FILTER @category != 'filmovi' OR c.type IN ['Movie','Film']
               FILTER @category != 'serije' OR c.type == 'TV series'
               FILTER @genre == '' OR @genre IN NOT_NULL(c.genreKeys, [])
-              LET score = AVERAGE(c.reviews[*].rating)
+              // Prosečna ocena iz kolekcije reviews (koristi se za kategoriju Top Rated).
+              LET score = AVERAGE((FOR r IN reviews FILTER r.contentKey == c._key RETURN r.rating))
               SORT (@category == 'najbolje-ocenjeno' ? score : 0) DESC, c.title
               RETURN KEEP(c, '_key', 'title', 'type', 'releaseYear', 'posterUrl')
             """, Map.class, Map.of("title", title, "category", category, "genre", genre), null).asListRemaining();
@@ -47,7 +48,22 @@ public class CatalogService {
               LET s = FIRST(FOR item IN ss SORT (item._key == @season) DESC, item.seasonNumber RETURN item)
               LET es = (FOR e IN episodes FILTER s != null AND e.seasonKey == s._key SORT e.episodeNumber RETURN e)
               LET ep = FIRST(FOR item IN es SORT (item._key == @episode) DESC, item.episodeNumber RETURN item)
-              LET reviews = REVERSE(NOT_NULL(c.reviews, []))
+              // Recenzije iz kolekcije reviews, najnovije prve. Email autora se ne šalje šablonu.
+              LET titleReviews = (
+                FOR r IN reviews FILTER r.contentKey == c._key
+                  SORT r.createdAt DESC
+                  RETURN {
+                    key: r._key,
+                    userName: r.userName,
+                    initial: UPPER(SUBSTRING(r.userName, 0, 1)),
+                    rating: r.rating,
+                    stars: SUBSTRING('★★★★★', 0, r.rating),
+                    emptyStars: SUBSTRING('★★★★★', 0, 5 - r.rating),
+                    comment: r.comment,
+                    date: DATE_FORMAT(r.createdAt, '%mmm %d, %yyyy'),
+                    edited: r.updatedAt != null
+                  }
+              )
               LET genreNames = (
                 FOR key IN NOT_NULL(c.genreKeys, [])
                   LET genre = DOCUMENT('genres', key)
@@ -55,7 +71,7 @@ public class CatalogService {
                   RETURN genre.name
               )
               RETURN {c: MERGE(c, {genre: NOT_NULL(c.genre, genreNames)}), ss, s, es, ep,
-                      reviews, average: AVERAGE(reviews[*].rating)}
+                      reviews: titleReviews, average: AVERAGE(titleReviews[*].rating)}
             """, Map.class, Map.of("key", key, "season", season, "episode", episode), null).asListRemaining();
         return rows.isEmpty() ? null : rows.get(0);
     }

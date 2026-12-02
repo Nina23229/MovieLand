@@ -13,27 +13,38 @@
         <div class="account-panel">
             <h1 th:text="${registration ? 'Sign Up' : 'Log In'}">Log In</h1>
             <p id="account-status" class="account-notice"
-               th:text="${registration ? 'Sign-up is currently unavailable.' : 'Log-in is currently unavailable.'}"></p>
+               th:text="${registration ? 'Create an account to rate titles, write reviews and save favorites.' : 'Log in to rate titles, write reviews and save favorites.'}"></p>
+            <!-- Poruke o grešci i uspehu. error i success šalje RegistrationController,
+                 a ?error i ?logout u adresi dodaje Spring Security. -->
+            <p class="account-message account-message--error" role="alert"
+               th:if="${error}" th:text="${error}"></p>
+            <p class="account-message account-message--error" role="alert"
+               th:if="${param.error}">Incorrect email or password.</p>
+            <p class="account-message account-message--success" role="status"
+               th:if="${success}" th:text="${success}"></p>
+            <p class="account-message account-message--success" role="status"
+               th:if="${param.logout}">You have been logged out.</p>
 
             <form class="account-form" method="post"
                   th:action="${registration} ? @{/registracija} : @{/login}"
                   aria-describedby="account-status">
                 <label for="account-email">
                     Email address
-                    <input id="account-email" name="email" type="email"
+                    <input id="account-email" name="email" type="email" th:value="${email}"
                            th:autocomplete="${registration ? 'email' : 'username'}" required>
                 </label>
                 <label for="account-password">
                     Password
                     <input id="account-password" name="password" type="password"
-                           th:autocomplete="${registration ? 'new-password' : 'current-password'}" required>
+                           th:autocomplete="${registration ? 'new-password' : 'current-password'}"
+                           th:attr="minlength=${registration ? 8 : null}" maxlength="64" required>
                 </label>
                 <label th:if="${registration}" for="account-confirm">
                     Confirm password
                     <input id="account-confirm" name="confirmPassword"
                            type="password" autocomplete="new-password" required>
                 </label>
-                <button class="button" type="submit" disabled
+                <button class="button" type="submit"
                         th:text="${registration ? 'Create account' : 'Log in'}">Log in</button>
             </form>
 
