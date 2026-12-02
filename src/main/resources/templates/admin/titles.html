@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Movies &amp; TV series | MovieLand Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/header :: header}"></header>
+
+    <div class="admin-layout">
+        <aside th:replace="~{admin/sidebar :: sidebar('titles')}"></aside>
+
+        <main class="admin-main">
+            <div class="admin-page-head">
+                <div>
+                    <p class="admin-eyebrow">Admin panel</p>
+                    <h1>Movies &amp; TV series</h1>
+                </div>
+                <a class="button" th:href="@{/admin/titles/new}">+ Add movie / TV series</a>
+            </div>
+
+            <th:block th:replace="~{admin/sidebar :: messages}"></th:block>
+
+            <!-- Pretraga po nazivu i filter po tipu. -->
+            <div class="admin-toolbar">
+                <form class="admin-search" method="get" th:action="@{/admin/titles}" role="search">
+                    <input type="hidden" name="type" th:value="${type}">
+                    <label class="sr-only" for="admin-search">Search by title</label>
+                    <input id="admin-search" type="search" name="q" th:value="${q}" placeholder="Search by title…">
+                    <button class="button" type="submit">Search</button>
+                </form>
+                <nav class="admin-tabs" aria-label="Filter by type">
+                    <a th:href="@{/admin/titles(q=${q})}" th:classappend="${type == ''} ? 'is-active'">All</a>
+                    <a th:href="@{/admin/titles(q=${q},type='movies')}" th:classappend="${type == 'movies'} ? 'is-active'">Movies</a>
+                    <a th:href="@{/admin/titles(q=${q},type='series')}" th:classappend="${type == 'series'} ? 'is-active'">TV series</a>
+                </nav>
+            </div>
+
+            <section class="admin-card admin-card--table">
+                <div class="admin-card-head">
+                    <h2 th:text="|${titles.size()} ${titles.size() == 1 ? 'title' : 'titles'}|">0 titles</h2>
+                </div>
+                <p class="admin-empty-text" th:if="${titles.isEmpty()}">No titles match your search.</p>
+                <div class="admin-table-wrap" th:unless="${titles.isEmpty()}">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Title</th>
+                                <th scope="col">Type</th>
+                                <th scope="col">Years</th>
+                                <th scope="col">Rating</th>
+                                <th scope="col"><span class="sr-only">Actions</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="t : ${titles}">
+                                <td>
+                                    <div class="admin-title-cell">
+                                        <span class="admin-thumb">
+                                            <img th:if="${t.posterUrl}" th:src="${t.posterUrl}" alt="" onerror="this.hidden=true">
+                                        </span>
+                                        <div>
+                                            <a class="admin-title-link" th:href="@{/content/{id}(id=${t.key})}" th:text="${t.title}">Title</a>
+                                            <small th:text="${t.key}">key</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="admin-badge" th:classappend="${t.series} ? 'admin-badge--series'"
+                                          th:text="${t.series ? 'TV series' : 'Movie'}">Movie</span></td>
+                                <td th:text="${t.series ? t.releaseYear + '–' + (t.endYear ?: 'Present') : t.releaseYear}">2010</td>
+                                <td>
+                                    <span th:if="${t.average != null}">
+                                        <span class="admin-star" aria-hidden="true">★</span>
+                                        <th:block th:text="|${#numbers.formatDecimal(t.average, 1, 1)} · ${t.reviewCount}|"></th:block>
+                                    </span>
+                                    <span class="admin-muted" th:if="${t.average == null}">No reviews</span>
+                                </td>
+                                <td>
+                                    <div class="admin-actions">
+                                        <a class="button button--secondary button--small"
+                                           th:href="@{/admin/titles/{id}/edit(id=${t.key})}">Edit</a>
+                                        <form method="post" th:action="@{/admin/titles/{id}/delete(id=${t.key})}"
+                                              th:data-confirm="|Delete “${t.title}”? Its seasons, episodes and reviews will be deleted too.|">
+                                            <button class="button button--danger button--small" type="submit">Delete</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

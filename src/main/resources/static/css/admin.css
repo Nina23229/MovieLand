@@ -1,0 +1,870 @@
+/* Admin panel: iste boje kao ostatak sajta (bordo #800020, roze #f09ab1, tamne pozadine). */
+
+.admin-layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    min-height: calc(100vh - 99px);
+    background: radial-gradient(ellipse at top right, #2a1019, #121014 55%);
+}
+
+/* Bočni meni. Sadržaj menija ostaje na ekranu dok se stranica skroluje. */
+.admin-sidebar {
+    border-right: 1px solid #49303c;
+    background: #191419;
+}
+
+.admin-sidebar-inner {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 16px;
+}
+
+.admin-sidebar-label {
+    margin: 0 12px 14px;
+    color: #f09ab1;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.admin-nav {
+    display: grid;
+    gap: 4px;
+}
+
+.admin-nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    border-left: 3px solid transparent;
+    border-radius: 8px;
+    color: #e6dbe0;
+    font-size: 15px;
+}
+
+.admin-nav a:hover {
+    background: #2a1f26;
+}
+
+.admin-nav a.is-active {
+    border-left-color: #f09ab1;
+    background: #451326;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.admin-sidebar-back {
+    margin-top: 18px;
+    padding: 14px 12px 11px;
+    border-top: 1px solid #3a2a33;
+    border-radius: 0 0 8px 8px;
+    border-radius: 8px;
+    color: #c4b2bb;
+    font-size: 14px;
+}
+
+.admin-sidebar-back:hover {
+    background: #2a1f26;
+    color: #f5edf0;
+}
+
+/* Ikonice u bočnom meniju, nacrtane CSS-om. */
+.admin-icon {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+}
+
+.admin-icon--dashboard::before {
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: currentColor;
+    box-shadow: 9px 0 currentColor, 0 9px currentColor, 9px 9px currentColor;
+    content: "";
+}
+
+.admin-icon--add::before,
+.admin-icon--add::after {
+    position: absolute;
+    top: 8px;
+    left: 1px;
+    width: 16px;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+    content: "";
+}
+
+.admin-icon--add::after {
+    transform: rotate(90deg);
+}
+
+.admin-icon--titles::before {
+    position: absolute;
+    inset: 2px 1px;
+    border: 2px solid currentColor;
+    border-radius: 3px;
+    content: "";
+}
+
+.admin-icon--titles::after {
+    position: absolute;
+    top: 6px;
+    left: 7px;
+    border-top: 3px solid transparent;
+    border-bottom: 3px solid transparent;
+    border-left: 5px solid currentColor;
+    content: "";
+}
+
+.admin-icon--users::before {
+    position: absolute;
+    top: 1px;
+    left: 5px;
+    width: 8px;
+    height: 8px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    box-sizing: border-box;
+    content: "";
+}
+
+.admin-icon--users::after {
+    position: absolute;
+    bottom: 1px;
+    left: 2px;
+    width: 14px;
+    height: 7px;
+    border: 2px solid currentColor;
+    border-radius: 7px 7px 2px 2px;
+    box-sizing: border-box;
+    content: "";
+}
+
+/* Glavni deo */
+.admin-main {
+    min-width: 0;
+    padding: 32px clamp(20px, 4vw, 48px) 64px;
+}
+
+.admin-page-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.admin-page-head h1 {
+    margin: 4px 0 0;
+    font-size: clamp(28px, 4vw, 40px);
+    overflow-wrap: anywhere;
+}
+
+.admin-eyebrow {
+    margin: 0;
+    color: #f09ab1;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.admin-main .account-message {
+    margin: 0 0 20px;
+}
+
+.admin-card {
+    margin-bottom: 20px;
+    padding: 22px;
+    border: 1px solid #49303c;
+    border-radius: 12px;
+    background: #211a20;
+}
+
+.admin-card--table {
+    padding: 0;
+    overflow: hidden;
+}
+
+.admin-card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-bottom: 18px;
+}
+
+.admin-card--table .admin-card-head {
+    margin: 0;
+    padding: 18px 22px;
+    border-bottom: 1px solid #49303c;
+}
+
+.admin-card-head h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.admin-card-head span,
+.admin-muted,
+.admin-empty-text {
+    color: #a8949e;
+    font-size: 14px;
+}
+
+.admin-empty-text {
+    margin: 0;
+    padding: 22px;
+}
+
+/* Kartice sa brojevima */
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.admin-stat {
+    display: grid;
+    gap: 8px;
+    padding: 20px;
+    border: 1px solid #49303c;
+    border-radius: 12px;
+    background: #211a20;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+a.admin-stat:hover {
+    border-color: #a32646;
+    background: #2a1f26;
+}
+
+.admin-stat span {
+    color: #c4b2bb;
+    font-size: 14px;
+}
+
+.admin-stat strong {
+    font-size: 32px;
+    line-height: 1;
+}
+
+.admin-star,
+.admin-stat .admin-star,
+.admin-review-meta .review-stars-filled {
+    color: #f4ba58;
+}
+
+.admin-review-meta .review-stars-empty {
+    color: #4f3d46;
+}
+
+/* Najnovije recenzije */
+.admin-review {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid #3a2a33;
+}
+
+.admin-review-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.admin-review-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+}
+
+.admin-review-meta a {
+    color: #f09ab1;
+    font-weight: bold;
+}
+
+.admin-review-meta a:hover {
+    text-decoration: underline;
+}
+
+.admin-review p {
+    margin: 8px 0 6px;
+    color: #e6dbe0;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.admin-review small {
+    color: #a8949e;
+}
+
+/* Dugmad */
+.button--small {
+    padding: 8px 14px;
+    font-size: 13px;
+}
+
+.button--secondary.button--small {
+    padding: 7px 13px;
+}
+
+.button--danger {
+    border: 1px solid #a32646;
+    background: transparent;
+    color: #ff9fb4;
+}
+
+.button--danger:hover {
+    border-color: #e0526f;
+    background: #5c1027;
+    color: #ffffff;
+}
+
+.button--danger.button--small {
+    padding: 7px 13px;
+}
+
+/* Pretraga i filteri */
+.admin-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.admin-search {
+    display: flex;
+    flex: 1 1 320px;
+    gap: 8px;
+    max-width: 520px;
+}
+
+.admin-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 14px;
+    border: 1px solid #77505f;
+    border-radius: 8px;
+    background: #211a20;
+    color: #f5edf0;
+    font: inherit;
+}
+
+.admin-tabs {
+    display: inline-flex;
+    padding: 4px;
+    border: 1px solid #49303c;
+    border-radius: 10px;
+    background: #191419;
+}
+
+.admin-tabs a {
+    padding: 8px 14px;
+    border-radius: 7px;
+    color: #c4b2bb;
+    font-size: 14px;
+}
+
+.admin-tabs a:hover {
+    color: #f5edf0;
+}
+
+.admin-tabs a.is-active {
+    background: #800020;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* Tabele */
+.admin-table-wrap {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.admin-table th {
+    padding: 12px 22px;
+    background: #191419;
+    color: #a8949e;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.admin-table td {
+    padding: 12px 22px;
+    border-top: 1px solid #3a2a33;
+    vertical-align: middle;
+}
+
+.admin-table tbody tr:hover {
+    background: #2a1f26;
+}
+
+.admin-title-cell {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 220px;
+}
+
+.admin-title-cell small {
+    display: block;
+    margin-top: 3px;
+    color: #a8949e;
+    font-size: 12px;
+}
+
+.admin-title-link {
+    font-weight: bold;
+}
+
+.admin-title-link:hover {
+    color: #f09ab1;
+}
+
+.admin-thumb {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 60px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: linear-gradient(145deg, #45313c, #231820 48%, #600824);
+}
+
+.admin-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.admin-avatar {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
+}
+
+.admin-email {
+    overflow-wrap: anywhere;
+}
+
+.admin-badge {
+    display: inline-block;
+    margin: 2px 4px 2px 0;
+    padding: 4px 10px;
+    border: 1px solid #77505f;
+    border-radius: 999px;
+    color: #e6dbe0;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.admin-badge--series {
+    border-color: #5b4a7a;
+    background: #2a2140;
+}
+
+.admin-badge--admin {
+    border-color: #a32646;
+    background: #800020;
+    color: #ffffff;
+}
+
+.admin-badge--muted {
+    color: #a8949e;
+    font-weight: normal;
+}
+
+.admin-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.admin-actions form,
+.admin-review form {
+    margin: 0;
+}
+
+/* Forma za film / seriju */
+.admin-form .admin-card {
+    padding: 24px;
+}
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 20px;
+}
+
+.admin-field {
+    display: grid;
+    align-content: start;
+    gap: 7px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.admin-field--wide {
+    grid-column: 1 / -1;
+}
+
+.admin-field > span,
+.admin-field legend {
+    padding: 0;
+    color: #f5edf0;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.admin-field em {
+    color: #f09ab1;
+    font-style: normal;
+}
+
+.admin-field input,
+.admin-field textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #49303c;
+    border-radius: 8px;
+    background: #121014;
+    color: #f5edf0;
+    font: inherit;
+}
+
+.admin-field textarea {
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.admin-field input:focus-visible,
+.admin-field textarea:focus-visible,
+.admin-search input:focus-visible {
+    border-color: #f09ab1;
+    outline: none;
+}
+
+.admin-field [aria-invalid="true"] {
+    border-color: #e0526f;
+}
+
+.field-hint {
+    color: #a8949e;
+    font-size: 12px;
+}
+
+.field-error {
+    margin: 0;
+    color: #ff9fb4;
+    font-size: 13px;
+}
+
+.field-error[hidden] {
+    display: none;
+}
+
+/* Izbor tipa: Movie / TV series */
+fieldset.admin-field {
+    margin-bottom: 18px;
+}
+
+.admin-review-stars {
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.admin-segmented {
+    display: inline-flex;
+    width: fit-content;
+    padding: 4px;
+    border: 1px solid #49303c;
+    border-radius: 10px;
+    background: #121014;
+}
+
+.admin-segmented label {
+    cursor: pointer;
+}
+
+.admin-segmented input,
+.admin-chip input {
+    position: absolute;
+    opacity: 0;
+}
+
+.admin-segmented span {
+    display: block;
+    padding: 9px 22px;
+    border-radius: 7px;
+    color: #c4b2bb;
+    font-weight: bold;
+}
+
+.admin-segmented input:checked + span {
+    background: #800020;
+    color: #ffffff;
+}
+
+.admin-segmented input:focus-visible + span,
+.admin-chip input:focus-visible + span {
+    outline: 3px solid #f09ab1;
+    outline-offset: 2px;
+}
+
+/* Polja samo za film ili samo za seriju */
+.admin-form:has(#type-movie:checked) .series-only,
+.admin-form:has(#type-series:checked) .movie-only {
+    display: none;
+}
+
+/* Žanrovi kao "čipovi" */
+.admin-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.admin-chip {
+    position: relative;
+    cursor: pointer;
+}
+
+.admin-chip span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: 1px solid #49303c;
+    border-radius: 999px;
+    background: #121014;
+    color: #c4b2bb;
+    font-size: 14px;
+    transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.admin-chip:hover span {
+    border-color: #77505f;
+    color: #f5edf0;
+}
+
+.admin-chip input:checked + span {
+    border-color: #a32646;
+    background: #451326;
+    color: #ffffff;
+}
+
+.admin-chip input:checked + span::before {
+    color: #f09ab1;
+    content: "✓";
+}
+
+/* Poster */
+.admin-poster {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.admin-poster-preview {
+    display: grid;
+    flex: 0 0 140px;
+    place-items: center;
+    width: 140px;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border: 1px dashed #77505f;
+    border-radius: 8px;
+    background: linear-gradient(145deg, #45313c, #231820 48%, #600824);
+}
+
+.admin-poster-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.admin-poster-preview [hidden] {
+    display: none;
+}
+
+.admin-poster-empty {
+    color: #c4b2bb;
+    font-size: 13px;
+}
+
+.admin-poster-controls {
+    display: grid;
+    flex: 1 1 260px;
+    align-content: start;
+    gap: 12px;
+}
+
+.admin-upload {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.admin-upload input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.admin-upload:focus-within .button {
+    outline: 3px solid #f09ab1;
+    outline-offset: 2px;
+}
+
+.admin-upload-name {
+    color: #c4b2bb;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.admin-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #e6dbe0;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.admin-check input {
+    width: 16px;
+    height: 16px;
+    accent-color: #800020;
+}
+
+/* Sezone */
+.admin-note {
+    margin: 0 0 18px;
+    padding: 12px 14px;
+    border-left: 3px solid #f09ab1;
+    border-radius: 6px;
+    background: #191419;
+    color: #e6dbe0;
+    font-size: 14px;
+}
+
+.admin-seasons {
+    display: grid;
+    gap: 14px;
+    margin: 18px 0;
+}
+
+.admin-season {
+    padding: 16px;
+    border: 1px solid #3a2a33;
+    border-radius: 10px;
+    background: #191419;
+}
+
+.admin-season-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.admin-season .admin-grid {
+    grid-template-columns: 160px minmax(0, 1fr);
+}
+
+.admin-season .admin-field--wide {
+    grid-column: auto;
+}
+
+.admin-link-button {
+    padding: 4px 8px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #ff9fb4;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.admin-link-button:hover {
+    background: #451326;
+}
+
+.admin-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* Telefoni i manji ekrani: bočni meni ide iznad sadržaja, kao red linkova. */
+@media (max-width: 900px) {
+    .admin-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-sidebar {
+        border-right: 0;
+        border-bottom: 1px solid #49303c;
+    }
+
+    .admin-sidebar-inner {
+        position: static;
+        padding: 14px;
+    }
+
+    .admin-sidebar-label,
+    .admin-sidebar-back {
+        display: none;
+    }
+
+    .admin-nav {
+        display: flex;
+        overflow-x: auto;
+    }
+
+    .admin-nav a {
+        flex: 0 0 auto;
+        border-left: 0;
+        white-space: nowrap;
+    }
+
+    .admin-grid,
+    .admin-season .admin-grid {
+        grid-template-columns: 1fr;
+    }
+}

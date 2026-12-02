@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Privacy Policy | MovieLand</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/legal.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/header :: header}"></header>
+
+    <main class="legal-page">
+        <article class="legal-panel">
+            <p class="subtitle">MovieLand</p>
+            <h1>Privacy Policy</h1>
+            <p class="legal-updated">Last updated: December 2026</p>
+
+            <p>This page explains what information MovieLand stores about you and how it is used.</p>
+
+            <h2>1. What we store</h2>
+            <ul>
+                <li><strong>Account:</strong> your email address, your password as a secure hash (never the
+                    password itself), your role and the date you registered.</li>
+                <li><strong>Reviews:</strong> your ratings and review texts, with the date they were written.</li>
+                <li><strong>Watchlist:</strong> the titles you saved and when you saved them.</li>
+            </ul>
+            <p>Visitors who only browse the catalog do not give us any personal information.</p>
+
+            <h2>2. How we use it</h2>
+            <ul>
+                <li>to let you log in and keep you logged in,</li>
+                <li>to show your Watchlist and your reviews,</li>
+                <li>to show the average rating of each title.</li>
+            </ul>
+            <p>We do not sell your information, use it for advertising or send it to other services.</p>
+
+            <h2>3. What others can see</h2>
+            <p>Your reviews are public. Next to each review we show the part of your email address before the
+                @ sign. Your full email address and your Watchlist are not shown to other users.
+                Administrators can see the list of accounts to manage the site.</p>
+
+            <h2>4. Cookies</h2>
+            <p>MovieLand uses one cookie (<code>JSESSIONID</code>) that keeps you logged in. It is deleted when
+                you log out or close the browser session. We do not use tracking or advertising cookies.</p>
+
+            <h2>5. Where the data is kept</h2>
+            <p>All data is kept in the MovieLand ArangoDB database. Passwords are protected with BCrypt hashing.</p>
+
+            <h2>6. Your choices</h2>
+            <ul>
+                <li>You can edit or delete your reviews at any time on the title page.</li>
+                <li>You can remove titles from your Watchlist at any time.</li>
+                <li>To delete your account, contact the MovieLand team.</li>
+            </ul>
+
+            <p class="legal-links">See also our <a th:href="@{/uslovi-koriscenja}">Terms of Use</a>.</p>
+        </article>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

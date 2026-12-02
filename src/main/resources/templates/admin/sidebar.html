@@ -1,0 +1,31 @@
+<!-- Bočni meni admin panela. Parametar active označava stranicu na kojoj je admin. -->
+<aside th:fragment="sidebar(active)" class="admin-sidebar">
+    <div class="admin-sidebar-inner">
+        <p class="admin-sidebar-label">Admin panel</p>
+        <nav class="admin-nav" aria-label="Admin panel">
+            <a th:href="@{/admin}" th:classappend="${active == 'dashboard'} ? 'is-active'"
+               th:attr="aria-current=${active == 'dashboard' ? 'page' : null}">
+                <span class="admin-icon admin-icon--dashboard" aria-hidden="true"></span>Dashboard
+            </a>
+            <a th:href="@{/admin/titles/new}" th:classappend="${active == 'new'} ? 'is-active'"
+               th:attr="aria-current=${active == 'new' ? 'page' : null}">
+                <span class="admin-icon admin-icon--add" aria-hidden="true"></span>Add movie / TV series
+            </a>
+            <a th:href="@{/admin/titles}" th:classappend="${active == 'titles'} ? 'is-active'"
+               th:attr="aria-current=${active == 'titles' ? 'page' : null}">
+                <span class="admin-icon admin-icon--titles" aria-hidden="true"></span>Movies &amp; TV series
+            </a>
+            <a th:href="@{/admin/users}" th:classappend="${active == 'users'} ? 'is-active'"
+               th:attr="aria-current=${active == 'users' ? 'page' : null}">
+                <span class="admin-icon admin-icon--users" aria-hidden="true"></span>Users
+            </a>
+        </nav>
+        <a class="admin-sidebar-back" href="/">← Back to MovieLand</a>
+    </div>
+</aside>
+
+<!-- Poruke posle akcije (dodato, izmenjeno, obrisano), koje šalje AdminController. -->
+<th:block th:fragment="messages">
+    <p class="account-message account-message--success" role="status" th:if="${success}" th:text="${success}"></p>
+    <p class="account-message account-message--error" role="alert" th:if="${error}" th:text="${error}"></p>
+</th:block>

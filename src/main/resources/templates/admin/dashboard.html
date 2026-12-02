@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard | MovieLand Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/header :: header}"></header>
+
+    <div class="admin-layout">
+        <aside th:replace="~{admin/sidebar :: sidebar('dashboard')}"></aside>
+
+        <main class="admin-main">
+            <div class="admin-page-head">
+                <div>
+                    <p class="admin-eyebrow">Admin panel</p>
+                    <h1>Dashboard</h1>
+                </div>
+                <a class="button" th:href="@{/admin/titles/new}">+ Add movie / TV series</a>
+            </div>
+
+            <th:block th:replace="~{admin/sidebar :: messages}"></th:block>
+
+            <!-- Brojevi iz baze (AdminService.stats). -->
+            <div class="admin-stats">
+                <a class="admin-stat" th:href="@{/admin/titles(type='movies')}">
+                    <span>Movies</span><strong th:text="${stats.movies}">0</strong>
+                </a>
+                <a class="admin-stat" th:href="@{/admin/titles(type='series')}">
+                    <span>TV series</span><strong th:text="${stats.series}">0</strong>
+                </a>
+                <a class="admin-stat" th:href="@{/admin/users}">
+                    <span>Users</span><strong th:text="${stats.users}">0</strong>
+                </a>
+                <div class="admin-stat">
+                    <span>Reviews</span><strong th:text="${stats.reviews}">0</strong>
+                </div>
+                <div class="admin-stat">
+                    <span>Average rating</span>
+                    <strong><span class="admin-star" aria-hidden="true">★</span>
+                        <th:block th:text="${stats.average != null ? #numbers.formatDecimal(stats.average, 1, 1) : '–'}">–</th:block></strong>
+                </div>
+            </div>
+
+            <!-- Najnovije recenzije, da admin brzo vidi i obriše neprikladne. -->
+            <section class="admin-card">
+                <div class="admin-card-head">
+                    <h2>Latest reviews</h2>
+                    <span>Delete reviews that break the rules</span>
+                </div>
+                <p class="admin-empty-text" th:if="${latestReviews.isEmpty()}">There are no reviews yet.</p>
+                <article class="admin-review" th:each="review : ${latestReviews}">
+                    <div class="admin-review-body">
+                        <div class="admin-review-meta">
+                            <span class="admin-review-stars" th:attr="aria-label=|${review.rating} out of 5 stars|"><span
+                                  class="review-stars-filled" th:text="${review.stars}">★★★★</span><span
+                                  class="review-stars-empty" th:text="${review.emptyStars}">★</span></span>
+                            <a th:href="@{/content/{id}(id=${review.contentKey})} + '#recenzije'"
+                               th:text="${review.title}">Title</a>
+                        </div>
+                        <p th:text="${review.comment}">Comment</p>
+                        <small th:text="|${review.userName} · ${review.date}|">Ana · Dec 2, 2026</small>
+                    </div>
+                    <form method="post" th:action="@{/admin/reviews/{key}/delete(key=${review.key})}"
+                          data-confirm="Delete this review? This cannot be undone.">
+                        <input type="hidden" name="returnTo" value="dashboard">
+                        <button class="button button--danger button--small" type="submit">Delete</button>
+                    </form>
+                </article>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

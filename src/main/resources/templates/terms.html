@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Terms of Use | MovieLand</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/legal.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/header :: header}"></header>
+
+    <main class="legal-page">
+        <article class="legal-panel">
+            <p class="subtitle">MovieLand</p>
+            <h1>Terms of Use</h1>
+            <p class="legal-updated">Last updated: December 2026</p>
+
+            <p>MovieLand is a student project: a catalog of movies and TV shows where visitors can browse titles
+                and registered users can rate titles, write reviews and keep a Watchlist. By using MovieLand you
+                agree to these terms.</p>
+
+            <h2>1. Using the site</h2>
+            <p>Anyone can browse the catalog, read reviews and search for titles without an account.
+                Rating titles, writing reviews and using the Watchlist require a registered account.</p>
+
+            <h2>2. Your account</h2>
+            <ul>
+                <li>Register with a valid email address and a password of at least 8 characters.</li>
+                <li>Keep your password private. You are responsible for what happens under your account.</li>
+                <li>One person should use one account.</li>
+            </ul>
+
+            <h2>3. Reviews</h2>
+            <p>You can write one review per title and edit or delete it at any time. Your review is shown
+                publicly with the part of your email address before the @ sign.</p>
+            <p>Reviews must be about the movie or TV show. Do not post:</p>
+            <ul>
+                <li>insults, hate speech, threats or harassment,</li>
+                <li>spam, advertising or links to other sites,</li>
+                <li>spoilers without a warning, or anything illegal.</li>
+            </ul>
+            <p>Administrators may delete reviews that break these rules without notice.</p>
+
+            <h2>4. Catalog content</h2>
+            <p>Titles, descriptions and posters are shown for information only. They may be incomplete or
+                contain mistakes. Administrators may add, change or remove titles at any time.</p>
+
+            <h2>5. Availability</h2>
+            <p>MovieLand is provided as it is, without guarantees. The site may be unavailable, and data may be
+                changed or reset while the project is being developed.</p>
+
+            <h2>6. Changes to these terms</h2>
+            <p>We may update these terms. The date at the top of this page shows when they last changed.</p>
+
+            <p class="legal-links">See also our <a th:href="@{/politika-privatnosti}">Privacy Policy</a>.</p>
+        </article>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

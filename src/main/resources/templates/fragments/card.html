@@ -1,0 +1,12 @@
+<!-- Kartica jednog naslova. Koriste je početna strana i stranica Watchlist. -->
+<article th:fragment="card(item)" class="card">
+    <!-- Kartica otvara detalje dokumenta po ArangoDB ključu. -->
+    <a th:href="@{/content/{id}(id=${item._key})}">
+        <div th:replace="~{fragments/poster :: poster(${item})}"></div>
+        <h3 th:text="${item.title}"></h3>
+        <p th:text="|${item.type == 'TV series' ? 'TV Show' : 'Movie'} · ${item['releaseYear'] ?: ''}|"></p>
+    </a>
+    <div class="card-watchlist">
+        <button th:replace="~{fragments/watchlist :: add(${item})}"></button>
+    </div>
+</article>

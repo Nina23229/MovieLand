@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${existing == null ? 'Add movie or TV series' : 'Edit ' + existing.title} + ' | MovieLand Admin'">MovieLand Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/header :: header}"></header>
+
+    <div class="admin-layout">
+        <aside th:replace="~{admin/sidebar :: sidebar(${active})}"></aside>
+
+        <!-- Ista forma služi za dodavanje (existing == null) i za izmenu postojećeg naslova. -->
+        <main class="admin-main" th:with="editing=${existing != null}">
+            <div class="admin-page-head">
+                <div>
+                    <p class="admin-eyebrow" th:text="${editing ? 'Edit title' : 'New title'}">New title</p>
+                    <h1 th:text="${editing ? existing.title : 'Add movie or TV series'}">Add movie or TV series</h1>
+                </div>
+                <a class="button button--secondary" th:if="${editing}"
+                   th:href="@{/content/{id}(id=${existing._key})}">View on site</a>
+            </div>
+
+            <p class="account-message account-message--error" role="alert" th:unless="${errors.isEmpty()}">
+                Some fields need your attention. Check the messages below.
+            </p>
+
+            <form class="admin-form" method="post" enctype="multipart/form-data"
+                  th:action="${editing} ? @{/admin/titles/{id}(id=${existing._key})} : @{/admin/titles}">
+
+                <!-- 1. Osnovni podaci. Polja samo za film (movie-only) ili samo za seriju (series-only)
+                        CSS sakriva prema izabranom tipu. -->
+                <section class="admin-card">
+                    <div class="admin-card-head"><h2>Basic information</h2></div>
+
+                    <fieldset class="admin-field">
+                        <legend>Type</legend>
+                        <div class="admin-segmented">
+                            <label>
+                                <input type="radio" name="type" value="Film" id="type-movie" th:checked="${!form.isSeries()}">
+                                <span>Movie</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="type" value="TV series" id="type-series" th:checked="${form.isSeries()}">
+                                <span>TV series</span>
+                            </label>
+                        </div>
+                        <p class="field-error" th:if="${errors['type']}" th:text="${errors['type']}"></p>
+                    </fieldset>
+
+                    <div class="admin-grid">
+                        <label class="admin-field admin-field--wide">
+                            <span>Title <em>*</em></span>
+                            <input type="text" name="title" maxlength="200" required th:value="${form.title}"
+                                   th:attr="aria-invalid=${errors['title'] != null}">
+                            <small class="field-error" th:if="${errors['title']}" th:text="${errors['title']}"></small>
+                        </label>
+                        <label class="admin-field">
+                            <span>Release year <em>*</em></span>
+                            <input type="number" name="releaseYear" min="1888" max="2100" required th:value="${form.releaseYear}"
+                                   th:attr="aria-invalid=${errors['releaseYear'] != null}">
+                            <small class="field-error" th:if="${errors['releaseYear']}" th:text="${errors['releaseYear']}"></small>
+                        </label>
+                        <label class="admin-field series-only">
+                            <span>End year</span>
+                            <input type="number" name="endYear" min="1888" max="2100" th:value="${form.endYear}"
+                                   th:attr="aria-invalid=${errors['endYear'] != null}">
+                            <small class="field-hint" th:unless="${errors['endYear']}">Leave empty if the series is still running.</small>
+                            <small class="field-error" th:if="${errors['endYear']}" th:text="${errors['endYear']}"></small>
+                        </label>
+                        <label class="admin-field movie-only">
+                            <span>Length (minutes)</span>
+                            <input type="number" name="durationMinutes" min="1" max="1000" th:value="${form.durationMinutes}"
+                                   th:attr="aria-invalid=${errors['durationMinutes'] != null}">
+                            <small class="field-error" th:if="${errors['durationMinutes']}" th:text="${errors['durationMinutes']}"></small>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- 2. Žanrovi (checkbox-ovi iz kolekcije genres). -->
+                <section class="admin-card">
+                    <div class="admin-card-head">
+                        <h2>Genres</h2>
+                        <span>Select all that apply</span>
+                    </div>
+                    <div class="admin-chips">
+                        <label class="admin-chip" th:each="genre : ${catalogGenres}">
+                            <input type="checkbox" name="genreKeys" th:value="${genre._key}"
+                                   th:checked="${form.genreKeys.contains(genre._key)}">
+                            <span th:text="${genre.name}">Drama</span>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- 3. Opis i ljudi. Liste se pišu odvojene zarezom. -->
+                <section class="admin-card">
+                    <div class="admin-card-head"><h2>Story and people</h2></div>
+                    <div class="admin-grid">
+                        <label class="admin-field admin-field--wide">
+                            <span>Description</span>
+                            <textarea name="description" rows="5" maxlength="3000"
+                                      th:attr="aria-invalid=${errors['description'] != null}" th:text="${form.description}"></textarea>
+                            <small class="field-error" th:if="${errors['description']}" th:text="${errors['description']}"></small>
+                        </label>
+                        <label class="admin-field">
+                            <span>Director</span>
+                            <input type="text" name="director" maxlength="200" th:value="${form.director}">
+                        </label>
+                        <label class="admin-field">
+                            <span>Main cast</span>
+                            <input type="text" name="actors" th:value="${form.actors}" placeholder="Actor One, Actor Two">
+                            <small class="field-hint">Separate names with commas.</small>
+                        </label>
+                        <label class="admin-field">
+                            <span>Producers</span>
+                            <input type="text" name="producers" th:value="${form.producers}" placeholder="Producer One, Producer Two">
+                            <small class="field-hint">Separate names with commas.</small>
+                        </label>
+                        <label class="admin-field">
+                            <span>Production companies</span>
+                            <input type="text" name="production" th:value="${form.production}" placeholder="Studio One, Studio Two">
+                            <small class="field-hint">Separate names with commas.</small>
+                        </label>
+                        <label class="admin-field admin-field--wide">
+                            <span>Source link</span>
+                            <input type="url" name="sourceUrl" th:value="${form.sourceUrl}" placeholder="https://…"
+                                   th:attr="aria-invalid=${errors['sourceUrl'] != null}">
+                            <small class="field-hint" th:unless="${errors['sourceUrl']}">Optional page with more information.</small>
+                            <small class="field-error" th:if="${errors['sourceUrl']}" th:text="${errors['sourceUrl']}"></small>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- 4. Poster: JPG, PNG ili WEBP do 5 MB. admin.js prikazuje izabranu sliku pre slanja. -->
+                <section class="admin-card">
+                    <div class="admin-card-head">
+                        <h2>Poster</h2>
+                        <span>JPG, PNG or WEBP, up to 5 MB</span>
+                    </div>
+                    <div class="admin-poster">
+                        <div class="admin-poster-preview">
+                            <img id="poster-preview" alt="Poster preview"
+                                 th:src="${editing and existing['posterUrl'] != null} ? ${existing['posterUrl']} : null"
+                                 th:hidden="${!editing or existing['posterUrl'] == null}">
+                            <span class="admin-poster-empty" id="poster-empty"
+                                  th:hidden="${editing and existing['posterUrl'] != null}">No poster</span>
+                        </div>
+                        <div class="admin-poster-controls">
+                            <label class="admin-upload">
+                                <input type="file" name="posterFile" id="poster-file" accept="image/jpeg,image/png,image/webp">
+                                <span class="button button--secondary">Choose image…</span>
+                                <span class="admin-upload-name" id="poster-name">No file selected</span>
+                            </label>
+                            <small class="field-error" id="poster-error" th:text="${errors['posterFile']}"
+                                   th:hidden="${errors['posterFile'] == null}"></small>
+                            <label class="admin-check" th:if="${editing and existing['posterUrl'] != null}">
+                                <input type="checkbox" name="removePoster" value="true">
+                                <span>Remove the current poster</span>
+                            </label>
+                            <small class="field-hint" th:if="${!errors.isEmpty()}">If you chose an image, choose it again before saving.</small>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. Sezone i epizode (samo za seriju). Svaki blok je jedna nova sezona,
+                        a svaki red u polju Episodes je naziv jedne epizode. -->
+                <section class="admin-card series-only">
+                    <div class="admin-card-head">
+                        <h2>Seasons and episodes</h2>
+                        <span>One episode title per line</span>
+                    </div>
+                    <p class="admin-note" th:if="${editing and existing.seasonCount > 0}"
+                       th:text="|This series has ${existing.seasonCount} ${existing.seasonCount == 1 ? 'season' : 'seasons'} and ${existing.episodeCount} episodes. New seasons are added after season ${existing.seasonCount}.|"></p>
+                    <div class="admin-grid">
+                        <label class="admin-field">
+                            <span>Episode length (minutes)</span>
+                            <input type="number" name="episodeMinutes" min="1" max="600" th:value="${form.episodeMinutes}"
+                                   th:attr="aria-invalid=${errors['episodeMinutes'] != null}">
+                            <small class="field-hint" th:unless="${errors['episodeMinutes']}">Used for all new episodes. Optional.</small>
+                            <small class="field-error" th:if="${errors['episodeMinutes']}" th:text="${errors['episodeMinutes']}"></small>
+                        </label>
+                    </div>
+                    <p class="field-error" th:if="${errors['seasons']}" th:text="${errors['seasons']}"></p>
+
+                    <div id="season-list" class="admin-seasons"
+                         th:attr="data-first-number=${editing ? existing.seasonCount + 1 : 1}">
+                        <div class="admin-season" th:each="episodes, row : ${form.seasonEpisodes}">
+                            <div class="admin-season-head">
+                                <strong class="admin-season-title">New season</strong>
+                                <button class="admin-link-button" type="button" data-remove-season>Remove</button>
+                            </div>
+                            <div class="admin-grid">
+                                <label class="admin-field">
+                                    <span>Year</span>
+                                    <input type="number" name="seasonYears" min="1888" max="2100"
+                                           th:value="${form.seasonYears[row.index]}" placeholder="Optional">
+                                </label>
+                                <label class="admin-field admin-field--wide">
+                                    <span>Episodes</span>
+                                    <textarea name="seasonEpisodes" rows="5" th:text="${episodes}"
+                                              placeholder="Pilot&#10;Second episode&#10;Third episode"></textarea>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="button button--secondary" type="button" id="add-season">+ Add season</button>
+
+                    <!-- Šablon za novi blok sezone (admin.js ga kopira na klik "Add season"). -->
+                    <template id="season-template">
+                        <div class="admin-season">
+                            <div class="admin-season-head">
+                                <strong class="admin-season-title">New season</strong>
+                                <button class="admin-link-button" type="button" data-remove-season>Remove</button>
+                            </div>
+                            <div class="admin-grid">
+                                <label class="admin-field">
+                                    <span>Year</span>
+                                    <input type="number" name="seasonYears" min="1888" max="2100" placeholder="Optional">
+                                </label>
+                                <label class="admin-field admin-field--wide">
+                                    <span>Episodes</span>
+                                    <textarea name="seasonEpisodes" rows="5"
+                                              placeholder="Pilot&#10;Second episode&#10;Third episode"></textarea>
+                                </label>
+                            </div>
+                        </div>
+                    </template>
+                </section>
+
+                <div class="admin-form-actions">
+                    <a class="button button--secondary" th:href="@{/admin/titles}">Cancel</a>
+                    <button class="button" type="submit" th:text="${editing ? 'Save changes' : 'Add title'}">Add title</button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <script th:src="@{/js/admin.js}" defer></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Profile | MovieLand</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/header :: header}"></header>
+
+    <main class="account-page">
+        <section class="account-panel profile-panel" aria-labelledby="profile-title">
+            <!-- Inicijal, naslov i email prijavljenog korisnika. Podatke šalje ProfileController. -->
+            <div class="profile-head">
+                <span class="account-avatar profile-avatar" aria-hidden="true" th:text="${initial}">M</span>
+                <div class="profile-head-text">
+                    <h1 id="profile-title">My Profile</h1>
+                    <p class="profile-email" th:text="${email}"></p>
+                </div>
+            </div>
+
+            <!-- Osnovne informacije o nalogu. -->
+            <dl class="profile-details">
+                <div>
+                    <dt>Email address</dt>
+                    <dd th:text="${email}"></dd>
+                </div>
+                <div>
+                    <dt>Account type</dt>
+                    <dd th:text="${role}"></dd>
+                </div>
+                <div>
+                    <dt>Member since</dt>
+                    <dd th:text="${memberSince}"></dd>
+                </div>
+            </dl>
+
+            <div class="profile-actions">
+                <a class="button button--secondary" href="/#katalog">Browse the catalog</a>
+                <!-- Odjava mora biti POST forma zbog zaštite (CSRF), isto kao u zaglavlju. -->
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit" class="button">Log Out</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

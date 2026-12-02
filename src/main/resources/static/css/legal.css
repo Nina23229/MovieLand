@@ -1,0 +1,75 @@
+/* Stranice Terms of Use i Privacy Policy, u istom stilu kao prijava i profil. */
+.legal-page {
+    display: grid;
+    justify-items: center;
+    padding: 48px 6% 64px;
+    background: radial-gradient(ellipse at top right, #451326, #121014 70%);
+}
+
+.legal-panel {
+    width: min(100%, 760px);
+    padding: clamp(22px, 5vw, 44px);
+    border: 1px solid #49303c;
+    border-radius: 12px;
+    background: #211a20;
+    line-height: 1.7;
+}
+
+.legal-panel .subtitle {
+    margin: 0;
+    color: #f09ab1;
+}
+
+.legal-panel h1 {
+    margin: 8px 0 4px;
+    font-size: clamp(30px, 5vw, 42px);
+}
+
+.legal-updated {
+    margin: 0 0 24px;
+    color: #a8949e;
+    font-size: 14px;
+}
+
+.legal-panel h2 {
+    margin: 32px 0 8px;
+    padding-top: 20px;
+    border-top: 1px solid #3a2a33;
+    font-size: 20px;
+}
+
+.legal-panel p:not(.subtitle):not(.legal-updated),
+.legal-panel li {
+    color: #e6dbe0;
+}
+
+.legal-panel ul {
+    margin: 8px 0;
+    padding-left: 22px;
+}
+
+.legal-panel li + li {
+    margin-top: 6px;
+}
+
+.legal-panel strong {
+    color: #ffffff;
+}
+
+.legal-panel code {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #121014;
+    color: #f09ab1;
+}
+
+.legal-links {
+    margin: 32px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid #3a2a33;
+}
+
+.legal-panel a {
+    color: #f09ab1;
+    text-decoration: underline;
+}

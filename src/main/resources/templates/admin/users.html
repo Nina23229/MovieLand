@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Users | MovieLand Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/header :: header}"></header>
+
+    <div class="admin-layout">
+        <aside th:replace="~{admin/sidebar :: sidebar('users')}"></aside>
+
+        <main class="admin-main">
+            <div class="admin-page-head">
+                <div>
+                    <p class="admin-eyebrow">Admin panel</p>
+                    <h1>Users</h1>
+                </div>
+            </div>
+
+            <div class="admin-toolbar">
+                <form class="admin-search" method="get" th:action="@{/admin/users}" role="search">
+                    <label class="sr-only" for="admin-user-search">Search by email</label>
+                    <input id="admin-user-search" type="search" name="q" th:value="${q}" placeholder="Search by email…">
+                    <button class="button" type="submit">Search</button>
+                </form>
+            </div>
+
+            <section class="admin-card admin-card--table">
+                <div class="admin-card-head">
+                    <h2 th:text="|${users.size()} ${users.size() == 1 ? 'user' : 'users'}|">0 users</h2>
+                    <span>Admins first, then newest accounts</span>
+                </div>
+                <p class="admin-empty-text" th:if="${users.isEmpty()}">No users match your search.</p>
+                <div class="admin-table-wrap" th:unless="${users.isEmpty()}">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">User</th>
+                                <th scope="col">Role</th>
+                                <th scope="col">Joined</th>
+                                <th scope="col">Reviews</th>
+                                <th scope="col">Watchlist</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="u : ${users}">
+                                <td>
+                                    <div class="admin-title-cell">
+                                        <span class="account-avatar admin-avatar" aria-hidden="true" th:text="${u.initial}">A</span>
+                                        <span class="admin-email" th:text="${u.email}">ana@example.com</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="admin-badge" th:classappend="${u.admin} ? 'admin-badge--admin'"
+                                          th:text="${u.admin ? 'Admin' : 'User'}">User</span>
+                                    <span class="admin-badge admin-badge--muted" th:if="${u.demo}">Demo</span>
+                                </td>
+                                <td th:text="${u.joined}">Dec 2, 2026</td>
+                                <td th:text="${u.reviews}">0</td>
+                                <td th:text="${u.watchlist}">0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

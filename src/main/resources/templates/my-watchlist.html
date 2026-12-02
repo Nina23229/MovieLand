@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Watchlist | MovieLand</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/details.css}">
+</head>
+<!-- Klasa watchlist-page govori watchlist.js da posle uklanjanja skloni karticu sa ove stranice. -->
+<body class="watchlist-page">
+    <header th:replace="~{fragments/header :: header}"></header>
+
+    <main>
+        <section class="hero hero--compact">
+            <p class="subtitle">Your list</p>
+            <h1>My Watchlist</h1>
+            <p>Movies and TV shows you saved to watch later.</p>
+        </section>
+
+        <section class="catalog">
+            <div class="section-heading">
+                <h2 id="watchlist-total"
+                    th:text="|${titles.size()} ${titles.size() == 1 ? 'title' : 'titles'}|">0 titles</h2>
+                <span>Recently added first</span>
+            </div>
+
+            <!-- Iste kartice kao na početnoj strani (fragments/card.html). -->
+            <div class="cards">
+                <th:block th:each="item : ${titles}">
+                    <article th:replace="~{fragments/card :: card(${item})}"></article>
+                </th:block>
+            </div>
+
+            <!-- Prikazuje se kad je lista prazna, i odmah posle uklanjanja poslednjeg naslova. -->
+            <div class="watchlist-empty" th:hidden="${!titles.isEmpty()}">
+                <span class="watchlist-empty-icon" aria-hidden="true"></span>
+                <h3>Your Watchlist is empty</h3>
+                <p>Add movies and TV shows from the catalog and they will show up here.</p>
+                <a class="button" href="/#katalog">Browse the catalog</a>
+            </div>
+        </section>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>
